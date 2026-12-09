@@ -16,6 +16,8 @@ export default defineConfig(() => ({
     coverage: {
       reportsDirectory: '../../coverage/libs/domain',
       provider: 'v8' as const,
+      include: ['src/lib/**/*.ts'],
+      thresholds: { 'src/lib/fees.ts': { branches: 80 } },
     },
   },
 }));

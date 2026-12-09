@@ -16,4 +16,8 @@ describe('lateFee', () => {
   it('charges 500 cents per day after the grace period', () => {
     expect(lateFee('2026-03-10', '2026-03-13')).toBe(1000);
   });
+
+  it('charges nothing inside the grace period', () => {
+    expect(lateFee('2026-03-10', '2026-03-11')).toBe(0);
+  });
 });
