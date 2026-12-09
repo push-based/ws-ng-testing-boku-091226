@@ -10,10 +10,10 @@ type Prediction = 'fresh' | 'stale' | undefined;
  * cell below. A cell without a prediction is skipped, so the file is green until you fill it in.
  */
 const predictions: Record<string, Prediction> = {
-  'plain field + detectChanges': undefined,
-  'plain field + whenStable': undefined,
-  'signal + detectChanges': undefined,
-  'signal + whenStable': undefined,
+  'plain field + detectChanges': 'fresh',
+  'plain field + whenStable': 'fresh',
+  'signal + detectChanges': 'fresh',
+  'signal + whenStable': 'fresh',
 };
 
 async function domAfterBump(
