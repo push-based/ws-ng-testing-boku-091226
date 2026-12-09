@@ -3,12 +3,12 @@ import type { Rental } from './types';
 
 /**
  * A rental is overdue once its due day is over.
- * Known bug (exercise 01b): an item due today is shown as overdue. Find out why.
+ * Exercise 01b: an item due today used to be shown as overdue.
  */
 export function isOverdue(
   rental: Pick<Rental, 'dueDate' | 'returnedAt'>,
   now: Date,
 ): boolean {
   if (rental.returnedAt) return false;
-  return isoDay(now) >= rental.dueDate;
+  return isoDay(now) > rental.dueDate;
 }
