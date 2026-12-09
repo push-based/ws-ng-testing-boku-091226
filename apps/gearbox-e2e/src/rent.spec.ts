@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 
 // A rented item stays rented, so every repeat of this test rents a different item.
 const GEAR = [
@@ -16,18 +16,15 @@ const GEAR = [
   'Folding table',
 ];
 
-test('a member finds an item and rents it', async ({ page }, testInfo) => {
+test('a member finds an item and rents it', async ({
+  page,
+  catalogPage,
+}, testInfo) => {
   const gear = GEAR[testInfo.repeatEachIndex];
 
-  await page.goto('/login');
-  await page.getByLabel('Username').fill('member');
-  await page.getByLabel('Password').fill('member');
-  await page.getByRole('button', { name: 'Log in' }).click();
-  await expect(page).toHaveURL(/\/catalog/);
-
-  await page.getByLabel('Search gear').fill(gear);
-  await expect(page.getByRole('listitem')).toHaveCount(1);
-  await page.getByRole('link', { name: gear }).click();
+  await catalogPage.search(gear);
+  await expect(catalogPage.rows()).toHaveCount(1);
+  await catalogPage.row(gear).open();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(gear);
 
   await page.getByLabel('Days').fill('2');
