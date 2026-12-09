@@ -1,8 +1,10 @@
-import { Component, output } from '@angular/core';
+import { Component } from '@angular/core';
+import { outputFromObservable } from '@angular/core/rxjs-interop';
+import { Subject, debounceTime } from 'rxjs';
 
 /**
- * Search box for the catalog. Emits `termChange` with the text.
- * Known bug (exercise 05c): every keystroke goes out immediately, so the API gets one request per letter.
+ * Search box for the catalog. Emits `termChange` with the text once the user has paused for 300 ms
+ * (exercise 05c: it used to emit on every keystroke, one API request per letter).
  */
 @Component({
   selector: 'gb-catalog-search',
@@ -23,9 +25,12 @@ import { Component, output } from '@angular/core';
   `,
 })
 export class CatalogSearch {
-  readonly termChange = output<string>();
+  private readonly typed = new Subject<string>();
+  readonly termChange = outputFromObservable(
+    this.typed.pipe(debounceTime(300)),
+  );
 
   protected onInput(event: Event): void {
-    this.termChange.emit((event.target as HTMLInputElement).value);
+    this.typed.next((event.target as HTMLInputElement).value);
   }
 }
