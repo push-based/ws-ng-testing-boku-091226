@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 05b `@defer` states (bonus)](05b-defer-states.md) · [Index](README.md) · [06a Guard with DI »](06a-guard-with-di.md)
+
 # Exercise: Debounced search
 
 For a bug, write the test first: a test you have seen fail can catch the bug. Let's fix the catalog search, which sends a request for every keystroke: write the test, watch it fail, add the debounce, watch it pass.
@@ -186,3 +189,9 @@ The first one, the check that nothing was emitted yet. 299 ms after the last key
 
 > [!NOTE]
 > A test that checks only at 100 ms and at 300 ms after the last keystroke stays green for any debounce from 101 to 400 ms. The 299 ms and 1 ms waits are what make this one fail.
+
+<!-- exercise-nav -->
+
+---
+
+[« 05b `@defer` states (bonus)](05b-defer-states.md) · [Index](README.md) · [06a Guard with DI »](06a-guard-with-di.md)

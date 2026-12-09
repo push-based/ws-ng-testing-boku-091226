@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 07c Jest to Vitest (bonus)](07c-jest-to-vitest.md) · [Index](README.md) · [08b Kill the survivors (bonus) »](08b-kill-the-survivors.md)
+
 # Exercise: Review AI-written tests
 
 A test that compiles, passes and covers every line can still protect nothing. Here we'll review a spec that an AI assistant wrote for `PricingService`, with a checklist.
@@ -86,3 +89,9 @@ Checkpoint: your count is written next to your score. This is the number a green
 If your company policy allows an AI tool, ask it twice for tests of `PricingService`: once vaguely ("write tests for PricingService"), once with the source, the test conventions of your team (the slides show an example section) and "no mocks of own code". Review both with the checklist.
 
 Checkpoint: two lists in your notes, one per prompt, each with a verdict and checklist numbers per generated test.
+
+<!-- exercise-nav -->
+
+---
+
+[« 07c Jest to Vitest (bonus)](07c-jest-to-vitest.md) · [Index](README.md) · [08b Kill the survivors (bonus) »](08b-kill-the-survivors.md)

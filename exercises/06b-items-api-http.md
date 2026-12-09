@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 06a Guard with DI](06a-guard-with-di.md) · [Index](README.md) · [06c `httpResource` component »](06c-httpresource-component.md)
+
 # Exercise: `ItemsApi` HTTP
 
 A test of an HTTP service should decide what the server answers, and notice a request that nobody answered. Here we'll test `ItemsApi` with `HttpTestingController`, which replaces the network.
@@ -168,3 +171,9 @@ it('sends the search term as a query parameter', async () => {
 </details>
 
 Checkpoint: `npx nx test data-access --filter=ItemsApi` → `3 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 06a Guard with DI](06a-guard-with-di.md) · [Index](README.md) · [06c `httpResource` component »](06c-httpresource-component.md)

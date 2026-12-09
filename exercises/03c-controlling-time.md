@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 03b Stub and spy](03b-stub-and-spy.md) · [Index](README.md) · [04a `RentDialog` »](04a-rent-dialog.md)
+
 # Exercise: Controlling time
 
 Fake timers make a one-second interval cost nothing, but a fake clock that is not switched off makes later tests fail in strange ways. This time we'll test `ReminderScheduler`, which runs on `setInterval`, without waiting.
@@ -182,3 +185,9 @@ npx nx test domain --sequence.shuffle.files --sequence.shuffle.tests
 ```
 
 Checkpoint: `npx nx test domain --sequence.shuffle.files --sequence.shuffle.tests` → no failed tests, and the output names the seed it used (`Running tests with seed "…"`).
+
+<!-- exercise-nav -->
+
+---
+
+[« 03b Stub and spy](03b-stub-and-spy.md) · [Index](README.md) · [04a `RentDialog` »](04a-rent-dialog.md)

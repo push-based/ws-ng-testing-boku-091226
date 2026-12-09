@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[Index](README.md) · [01a Smoke »](01a-smoke.md)
+
 # Exercise: Project setup (pre-work)
 
 A setup problem found a week early costs one person ten minutes. Found on day one, it costs the whole group. In this exercise we'll install the Gearbox practice repo and prove that its tests run on your laptop.
@@ -85,3 +88,9 @@ Nx may print `Warning: command "node apps/gearbox-api/src/main.ts" exited with n
 Checkpoint: `npx nx e2e gearbox-e2e -- --project=chromium` → `5 passed`.
 
 Well done! If every checkpoint passed, you are ready for day one. If one did not, write down the first error line and send it to the trainers before the workshop.
+
+<!-- exercise-nav -->
+
+---
+
+[Index](README.md) · [01a Smoke »](01a-smoke.md)

@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 04b CD lab](04b-cd-lab.md) · [Index](README.md) · [05b `@defer` states (bonus) »](05b-defer-states.md)
+
 # Exercise: Directive
 
 A directive has no template of its own, so its test needs a host element. We're going to test the attribute directive `OverdueHighlight`, which puts a class and a data attribute on its host. Angular 22.2 can create the host for us.
@@ -156,3 +159,9 @@ describe('OverdueHighlight (host component)', () => {
 </details>
 
 Checkpoint: `npx nx test ui --filter=OverdueHighlight` → `4 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 04b CD lab](04b-cd-lab.md) · [Index](README.md) · [05b `@defer` states (bonus) »](05b-defer-states.md)

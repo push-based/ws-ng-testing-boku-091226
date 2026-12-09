@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 03c Controlling time](03c-controlling-time.md) · [Index](README.md) · [04b CD lab »](04b-cd-lab.md)
+
 # Exercise: `RentDialog`
 
 A component test is worth something when it checks what a user sees. One that only checks that the component exists proves nothing. Here we'll test `RentDialog` through its DOM: the name of the item, the *Rent* button and the `rent` event.
@@ -199,3 +202,9 @@ it('shows the price for the days the user types', async () => {
 ```
 
 </details>
+
+<!-- exercise-nav -->
+
+---
+
+[« 03c Controlling time](03c-controlling-time.md) · [Index](README.md) · [04b CD lab »](04b-cd-lab.md)

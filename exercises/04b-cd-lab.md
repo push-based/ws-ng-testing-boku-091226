@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 04a `RentDialog`](04a-rent-dialog.md) · [Index](README.md) · [05a Directive »](05a-directive.md)
+
 # Exercise: CD lab
 
 Most "my test sees stale DOM" questions have one rule behind them: when does a zoneless, OnPush component render new state? Let's predict the answer for four cases and check it with four small tests.
@@ -129,3 +132,9 @@ Checkpoint: `npx nx test ui --filter="CD lab"` → `2 failed | 2 passed`.
 The cell fails with `NG0100: ExpressionChangedAfterItHasBeenCheckedError … Previous value: '0'. Current value: '1'`. An Eager component is checked on every pass, so Angular sees that the field changed without a notification. That failure is louder than a silent stale DOM, and the fix is the same: use a signal. The `plain field + whenStable` cell still fails quietly with `expected 'stale' to be 'fresh'`.
 
 </details>
+
+<!-- exercise-nav -->
+
+---
+
+[« 04a `RentDialog`](04a-rent-dialog.md) · [Index](README.md) · [05a Directive »](05a-directive.md)

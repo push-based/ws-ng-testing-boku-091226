@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 12a Flake hunt](12a-flake-hunt.md) · [Index](README.md) · [12c Capstone: return an item »](12c-capstone-return-item.md)
+
 # Exercise: Run it like CI
 
 A suite that is green on your machine can still fail in a pipeline, because CI runs it with other settings. Here we'll run the end-to-end suite the way a pipeline does: with the CI settings, split into two shards, and merged into one report. Everything happens on your machine.
@@ -103,3 +106,9 @@ blob-shards
 ```
 
 Checkpoint: `git status --short` → `package.json` and `.gitignore` are among the changes, and neither `blob-shards` nor `playwright-report` appears.
+
+<!-- exercise-nav -->
+
+---
+
+[« 12a Flake hunt](12a-flake-hunt.md) · [Index](README.md) · [12c Capstone: return an item »](12c-capstone-return-item.md)

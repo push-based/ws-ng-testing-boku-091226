@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 08b Kill the survivors (bonus)](08b-kill-the-survivors.md) · [Index](README.md) · [09b Projects »](09b-projects.md)
+
 # Exercise: First Playwright run
 
 A one-shot read of the page passes when the page is quick and fails when it is not. In this exercise we'll run the Gearbox E2E suite through Nx, read which targets Nx inferred for us, and replace the one assertion in the generated spec that reads the page only once.
@@ -124,3 +127,9 @@ Change `'Goodbye'` back to `'Welcome'` after both checks: the next run clears th
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium example` with the break → `1 failed`, with `Locator: the page heading`.
 
 Checkpoint: `find dist/.playwright -name trace.zip` → `dist/.playwright/apps/gearbox-e2e/test-output/example-has-title-chromium/trace.zip`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 08b Kill the survivors (bonus)](08b-kill-the-survivors.md) · [Index](README.md) · [09b Projects »](09b-projects.md)

@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 12b Run it like CI](12b-run-like-ci.md) · [Index](README.md)
+
 # Exercise: Capstone: return an item
 
 The best check of what you learned is a feature that nobody prepared for you. In pairs, we're going to write the E2E tests for one we have not touched yet: a member returns a rented item on `/rentals`. We use what the day taught: role locators, retrying assertions, page objects through a fixture, saved login state and a mocked error.
@@ -263,3 +266,9 @@ test('an overdue item can be returned', async ({ rentalsPage }) => {
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium return-item` → `7 passed` (2 setup tests and five specs).
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium --shuffle --workers=1` → `20 passed`, and the output names the shuffle seed.
+
+<!-- exercise-nav -->
+
+---
+
+[« 12b Run it like CI](12b-run-like-ci.md) · [Index](README.md)

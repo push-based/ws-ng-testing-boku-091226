@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 02a Coverage thresholds](02a-coverage-thresholds.md) · [Index](README.md) · [02c Module mocking »](02c-module-mocking.md)
+
 # Exercise: Table-driven fees
 
 When tests differ only in their data, the data belongs in a table: one row per case, one check for all of them. Let's test the fee rules of Gearbox that way.
@@ -125,3 +128,9 @@ Checkpoint: `npx nx test domain --testNamePattern=lateFee` with the break → `3
 Change the weekly-cap row to `4000`. Read the test name and the diff in the failure. Could a teammate find the broken rule without opening the file? Set the row back to `5000` afterwards.
 
 Checkpoint: `npx nx test domain --testNamePattern=rentalFee` → `1 failed | 5 passed`, the failing test is `2026-03-02 to 2026-03-09 costs 4000 cents` with `expected 5000 to be 4000`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 02a Coverage thresholds](02a-coverage-thresholds.md) · [Index](README.md) · [02c Module mocking »](02c-module-mocking.md)

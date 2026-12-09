@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 07b Fix the traps](07b-fix-the-traps.md) · [Index](README.md) · [08a Review AI-written tests »](08a-review-ai-written-tests.md)
+
 # Exercise: Jest to Vitest (bonus)
 
 A dependency that comes in through a parameter needs no module mock. We're going to convert one Jest spec by hand: `jest.*` becomes `vi.*`, and its relative module mocks, which the Angular builder does not allow, are replaced by a parameter.
@@ -105,3 +108,9 @@ Checkpoint: `npx nx test legacy` → `Test Files  5 passed` and `Tests  8 passed
 In `price-client.ts` change `toFixed(2)` to `toFixed(1)`, run the spec, then undo it.
 
 Checkpoint: `npx nx test legacy --include=libs/legacy/src/lib/price-client.spec.ts`: with the break → `1 failed`; restored → `1 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 07b Fix the traps](07b-fix-the-traps.md) · [Index](README.md) · [08a Review AI-written tests »](08a-review-ai-written-tests.md)

@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 10a Rent journey](10a-rent-journey.md) · [Index](README.md) · [11a Network mocking »](11a-network-mocking.md)
+
 # Exercise: Page objects + fixture
 
 A spec should read like the story and say nothing about how the page is built. Page objects hold locators and actions, and every assertion stays in the spec. This time we'll move the steps of the rent journey into a page object, a component object for one catalog row, and a fixture that signs in for us.
@@ -283,3 +286,9 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 5. Remove the `target` line.
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium heading-trap` with `"target": "ES2022"` → `1 failed`, with `TypeError: Cannot read properties of undefined (reading 'locator')`; fixed → `1 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 10a Rent journey](10a-rent-journey.md) · [Index](README.md) · [11a Network mocking »](11a-network-mocking.md)

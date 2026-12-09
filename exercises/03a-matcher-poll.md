@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 02c Module mocking](02c-module-mocking.md) · [Index](README.md) · [03b Stub and spy »](03b-stub-and-spy.md)
+
 # Exercise: Matcher poll
 
 Matchers look alike and behave differently, and the wrong one lets a broken result pass. Let's predict the result of six assertions and then run them.
@@ -51,3 +54,9 @@ rm libs/domain/src/lib/matchers.poll.spec.ts
 ```
 
 Checkpoint: `npx nx test domain` → no failed tests.
+
+<!-- exercise-nav -->
+
+---
+
+[« 02c Module mocking](02c-module-mocking.md) · [Index](README.md) · [03b Stub and spy »](03b-stub-and-spy.md)

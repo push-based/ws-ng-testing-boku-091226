@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 06b `ItemsApi` HTTP](06b-items-api-http.md) · [Index](README.md) · [06d Search stream marbles (bonus) »](06d-search-stream-marbles.md)
+
 # Exercise: `httpResource` component
 
 A page that loads data has three states: loading, error and success. A test for each one makes sure a user never meets a blank page. In this exercise we'll test `ItemDetailPage`, which loads its item with `httpResource`.
@@ -188,3 +191,9 @@ it('loads the reviews once the defer block is complete', async () => {
 </details>
 
 Checkpoint: `npx nx test gearbox --filter=httpResource` → `4 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 06b `ItemsApi` HTTP](06b-items-api-http.md) · [Index](README.md) · [06d Search stream marbles (bonus) »](06d-search-stream-marbles.md)

@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 10b Page objects + fixture](10b-page-objects-fixture.md) · [Index](README.md) · [11b Auth state per role »](11b-auth-state-per-role.md)
+
 # Exercise: Network mocking
 
 Some states the real backend will not show on demand: an empty list, a failing API. `page.route` sits between the page and the network and answers the request itself. We're going to use it to test both states of the catalog.
@@ -146,3 +149,9 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 Checkpoint: `ls apps/gearbox-e2e/hars` → `items.har` and one `.json` file that holds the response body.
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium catalog-states` with `update: false` → `6 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 10b Page objects + fixture](10b-page-objects-fixture.md) · [Index](README.md) · [11b Auth state per role »](11b-auth-state-per-role.md)

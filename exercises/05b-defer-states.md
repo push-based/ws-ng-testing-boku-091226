@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 05a Directive](05a-directive.md) · [Index](README.md) · [05c Debounced search »](05c-debounced-search.md)
+
 # Exercise: `@defer` states (bonus)
 
 A `@defer` block loads on a trigger such as the viewport, and a test never produces that trigger. This time we'll ask Angular to let us drive the states by hand, and walk the reviews of `ItemDetailPage` through them.
@@ -145,3 +148,9 @@ Checkpoint: `npx nx test gearbox --filter=ItemDetailPage` with the scratch test 
 Delete the `@loading { <gb-loading /> }` part of the defer block in `item-detail.ts`, run the test, then restore it.
 
 Checkpoint: `npx nx test gearbox --filter=ItemDetailPage`: with the break → `1 failed`; restored → `1 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 05a Directive](05a-directive.md) · [Index](README.md) · [05c Debounced search »](05c-debounced-search.md)

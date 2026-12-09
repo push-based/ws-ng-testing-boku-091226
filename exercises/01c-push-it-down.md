@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 01b First test: `isOverdue`](01b-first-test-isoverdue.md) · [Index](README.md) · [02a Coverage thresholds »](02a-coverage-thresholds.md)
+
 # Exercise: Push it down
 
 A test belongs on the lowest level that still catches the bug: there it is faster, and its failure names the cause. Here we'll replace a browser test that checks a price with a unit test of the function that formats it.
@@ -140,3 +143,9 @@ it('puts the minus sign before the euro sign', () => {
 ```
 
 </details>
+
+<!-- exercise-nav -->
+
+---
+
+[« 01b First test: `isOverdue`](01b-first-test-isoverdue.md) · [Index](README.md) · [02a Coverage thresholds »](02a-coverage-thresholds.md)

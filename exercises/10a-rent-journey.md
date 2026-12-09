@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 09c Locators](09c-locators.md) · [Index](README.md) · [10b Page objects + fixture »](10b-page-objects-fixture.md)
+
 # Exercise: Rent journey
 
 An end-to-end test must stay green when the backend is slow, so every step waits for the page instead of assuming it is ready. Let's write the journey "rent an item": a member signs in, searches, opens an item and rents it.
@@ -137,3 +140,9 @@ Any assertion that is a one-shot read would fail first: for example `expect(awai
 Self-score: 1 point for naming a one-shot read, 1 point for saying that the wait lives in the assertion.
 
 </details>
+
+<!-- exercise-nav -->
+
+---
+
+[« 09c Locators](09c-locators.md) · [Index](README.md) · [10b Page objects + fixture »](10b-page-objects-fixture.md)

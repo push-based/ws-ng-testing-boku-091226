@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 11b Auth state per role](11b-auth-state-per-role.md) · [Index](README.md) · [12a Flake hunt »](12a-flake-hunt.md)
+
 # Exercise: Debug a broken suite
 
 Find out why a test fails before you touch it, with the cheapest tool that shows the root cause. In this exercise we'll get a suite with two red specs and climb the debugging ladder only as far as each failure needs: two failures, two different rungs.
@@ -123,3 +126,9 @@ await expect(page.getByRole('listitem')).toHaveCount(40);
 </details>
 
 Checkpoint: `npm run e2e:jitter -- catalog-count --repeat-each=50 --timeout=5000` → `52 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 11b Auth state per role](11b-auth-state-per-role.md) · [Index](README.md) · [12a Flake hunt »](12a-flake-hunt.md)

@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 06c `httpResource` component](06c-httpresource-component.md) · [Index](README.md) · [06e Signal store »](06e-signal-store.md)
+
 # Exercise: Search stream marbles (bonus)
 
 Marble tests run RxJS in virtual time, so "the slow request answers after the fast one" becomes a picture instead of a race. This time we'll test that a slow response for "dri" does not overwrite the response for "drill".
@@ -118,3 +121,9 @@ Checkpoint: `npx nx test data-access --filter=marbles` → `1 passed`.
 In `search-stream.ts` replace `switchMap` by `mergeMap` (also in the import), run the test, then undo it.
 
 Checkpoint: `npx nx test data-access --filter=marbles`: with the break → `1 failed`, and the diff shows one extra notification with `"frame": 6` (the stale answer); restored → `1 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 06c `httpResource` component](06c-httpresource-component.md) · [Index](README.md) · [06e Signal store »](06e-signal-store.md)

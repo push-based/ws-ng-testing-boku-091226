@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 09b Projects](09b-projects.md) · [Index](README.md) · [10a Rent journey »](10a-rent-journey.md)
+
 # Exercise: Locators
 
 A test that finds elements the way a user does, by role, label and visible text, survives a redesign. A test that finds them by CSS class breaks when someone renames the class. We're going to rewrite a brittle spec from the second kind into the first.
@@ -148,3 +151,9 @@ Delete `apps/gearbox-e2e/src/catalog-before.spec.ts`, undo the rename with `git 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium` restored → `4 passed`.
 
 Review: which locator was hardest to write without CSS, and what does that say about the page? What did the strict-mode error protect you from?
+
+<!-- exercise-nav -->
+
+---
+
+[« 09b Projects](09b-projects.md) · [Index](README.md) · [10a Rent journey »](10a-rent-journey.md)

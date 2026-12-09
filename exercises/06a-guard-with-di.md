@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 05c Debounced search](05c-debounced-search.md) · [Index](README.md) · [06b `ItemsApi` HTTP »](06b-items-api-http.md)
+
 # Exercise: Guard with DI
 
 Code that calls `inject()` can be tested without a component: replace the dependency in the injector and run the function inside an injection context. We're going to test `adminGuard` that way, with a replaced `Session` service.
@@ -161,3 +164,9 @@ it('sends a visitor to the login page and remembers the target', () => {
 </details>
 
 Checkpoint: `npx nx test data-access --filter=adminGuard` → `3 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 05c Debounced search](05c-debounced-search.md) · [Index](README.md) · [06b `ItemsApi` HTTP »](06b-items-api-http.md)
