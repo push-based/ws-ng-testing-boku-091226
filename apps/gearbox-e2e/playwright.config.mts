@@ -29,6 +29,8 @@ export default defineConfig({
     baseURL,
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    /* getByTestId() reads this attribute. Agree on one per team. */
+    testIdAttribute: 'data-test',
   },
   // Two servers: the in-memory API and the Angular dev server, which proxies /api to it.
   // Servers that are already running are reused. The `gearbox-api:serve` target sets
@@ -63,12 +65,13 @@ export default defineConfig({
       use: { ...devices['Desktop Safari'] },
     },
 
-    // Uncomment for mobile browsers support
-    /* {
-      name: 'Mobile Chrome',
+    {
+      name: 'mobile-chrome',
       use: { ...devices['Pixel 5'] },
     },
-    {
+
+    // Uncomment for mobile Safari support
+    /* {
       name: 'Mobile Safari',
       use: { ...devices['iPhone 12'] },
     }, */
