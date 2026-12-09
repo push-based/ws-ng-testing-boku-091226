@@ -1,0 +1,9 @@
+{
+  "name": "@gearbox/domain",
+  "version": "0.0.1",
+  "type": "module",
+  "sideEffects": false,
+  "private": true,
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts"
+}

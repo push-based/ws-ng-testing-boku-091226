@@ -1,0 +1,32 @@
+{
+  "name": "gearbox-api",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/gearbox-api/src",
+  "tags": [],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "readyWhen": {
+        "url": "http://localhost:3333/api/health"
+      },
+      "options": {
+        "command": "node apps/gearbox-api/src/main.ts",
+        "cwd": "{workspaceRoot}",
+        "env": {
+          "GEARBOX_TEST_API": "1"
+        }
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default"],
+      "options": {
+        "command": "node --test apps/gearbox-api/src/",
+        "cwd": "{workspaceRoot}"
+      }
+    }
+  }
+}

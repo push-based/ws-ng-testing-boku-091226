@@ -1,0 +1,9 @@
+{
+  "$schema": "../../node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "vitest": { "configFile": "vitest.config.mts", "related": false },
+  "mutate": ["src/lib/**/*.ts", "!src/lib/**/*.spec.ts"],
+  "reporters": ["clear-text", "html"],
+  "htmlReporter": { "fileName": "../../reports/mutation/domain.html" },
+  "tempDirName": "../../node_modules/.stryker-tmp"
+}

@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light;
+  --ink: #1d2330;
+  --muted: #4a5160;
+  --line: #c8ccd4;
+  --accent: #1f4fd8;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  line-height: 1.45;
+}
+main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+h1 {
+  font-size: 1.6rem;
+  margin: 0.5rem 0 1rem;
+}
+a {
+  color: var(--accent);
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  max-width: 100%;
+}
+button {
+  font: inherit;
+  padding: 0.35rem 0.9rem;
+  border-radius: 4px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: #fff;
+}
+.site-header a {
+  color: #fff;
+}
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-header nav {
+  display: flex;
+  gap: 1rem;
+}
+.session {
+  margin-left: auto;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.session button {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+.check {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font-weight: 400;
+}
+.login-form {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 20rem;
+}
+.login-form .btn-primary {
+  margin-top: 0.75rem;
+}
+.catalog-list,
+.rental-list,
+.review-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.catalog-list {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+.rental-list li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+}
+.rental-name {
+  font-weight: 600;
+  flex: 1;
+}
+.overdue {
+  background: #fff5f5;
+}

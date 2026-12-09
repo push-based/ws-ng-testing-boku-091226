@@ -1,0 +1,120 @@
+diff --git a/apps/gearbox/src/app/pages/admin-item.ts b/apps/gearbox/src/app/pages/admin-item.ts
+index 4e1bc3a..d4f874e 100644
+--- a/apps/gearbox/src/app/pages/admin-item.ts
++++ b/apps/gearbox/src/app/pages/admin-item.ts
+@@ -41,7 +41,7 @@ import { ConfirmDialog, ErrorBanner, Loading, ToastService } from '@gearbox/ui';
+           [value]="it.description"
+         ></textarea>
+         <p>
+-          <button type="submit" class="btn-primary">Save</button>
++          <button type="submit" class="btn-main">Save</button>
+           <button type="button" (click)="confirmingDelete.set(true)">
+             Delete
+           </button>
+diff --git a/apps/gearbox/src/app/pages/catalog.ts b/apps/gearbox/src/app/pages/catalog.ts
+index cfee595..c534036 100644
+--- a/apps/gearbox/src/app/pages/catalog.ts
++++ b/apps/gearbox/src/app/pages/catalog.ts
+@@ -17,7 +17,7 @@ const CATEGORIES = ['camera', 'audio', 'lighting', 'camping', 'tools'];
+   template: `
+     <h1>Catalog</h1>
+     <div class="filters">
+-      <gb-catalog-search class="search-box" (termChange)="term.set($event)" />
++      <gb-catalog-search class="filter-search" (termChange)="term.set($event)" />
+       <div>
+         <label for="category">Category</label>
+         <select
+@@ -48,7 +48,7 @@ const CATEGORIES = ['camera', 'audio', 'lighting', 'camping', 'tools'];
+       } @else if (r.items.length === 0) {
+         <gb-empty-state message="No gear matches your search." />
+       } @else {
+-        <ul class="catalog-list">
++        <ul class="gear-grid">
+           @for (item of r.items; track item.id) {
+             <li><gb-item-card [item]="item" /></li>
+           }
+diff --git a/apps/gearbox/src/app/pages/login.ts b/apps/gearbox/src/app/pages/login.ts
+index 1ffd8a3..e051e3d 100644
+--- a/apps/gearbox/src/app/pages/login.ts
++++ b/apps/gearbox/src/app/pages/login.ts
+@@ -10,7 +10,7 @@ import { Session } from '@gearbox/data-access';
+       Sign in to rent gear. Demo accounts: member / member and admin / admin.
+     </p>
+     <form
+-      class="login-form"
++      class="auth-form"
+       (submit)="submit($event, username.value, password.value)"
+     >
+       <label for="username">Username</label>
+@@ -32,7 +32,7 @@ import { Session } from '@gearbox/data-access';
+       @if (error()) {
+         <p role="alert">{{ error() }}</p>
+       }
+-      <button type="submit" class="btn-primary">Log in</button>
++      <button type="submit" class="btn-main">Log in</button>
+     </form>
+   `,
+ })
+diff --git a/apps/gearbox/src/styles.css b/apps/gearbox/src/styles.css
+index 7709e38..a83dc13 100644
+--- a/apps/gearbox/src/styles.css
++++ b/apps/gearbox/src/styles.css
+@@ -53,7 +53,7 @@ button:disabled {
+   opacity: 0.5;
+   cursor: not-allowed;
+ }
+-.btn-primary {
++.btn-main {
+   background: var(--accent);
+   border-color: var(--accent);
+   color: #fff;
+@@ -102,15 +102,15 @@ button:disabled {
+   align-items: center;
+   font-weight: 400;
+ }
+-.login-form {
++.auth-form {
+   display: grid;
+   gap: 0.25rem;
+   max-width: 20rem;
+ }
+-.login-form .btn-primary {
++.auth-form .btn-main {
+   margin-top: 0.75rem;
+ }
+-.catalog-list,
++.gear-grid,
+ .rental-list,
+ .review-list {
+   list-style: none;
+@@ -119,7 +119,7 @@ button:disabled {
+   display: grid;
+   gap: 0.75rem;
+ }
+-.catalog-list {
++.gear-grid {
+   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+ }
+ .rental-list li {
+diff --git a/libs/ui/src/lib/item-card.ts b/libs/ui/src/lib/item-card.ts
+index a1517c6..2807e0f 100644
+--- a/libs/ui/src/lib/item-card.ts
++++ b/libs/ui/src/lib/item-card.ts
+@@ -7,7 +7,7 @@ import { formatMoney, type Item } from '@gearbox/domain';
+   imports: [RouterLink],
+   template: `
+     <article class="item-card">
+-      <h2 class="item-name">
++      <h2 class="item-title">
+         <a [routerLink]="['/items', item().id]">{{ item().name }}</a>
+       </h2>
+       <p class="item-meta">{{ item().category }} · {{ price() }} per day</p>
+@@ -22,7 +22,7 @@ import { formatMoney, type Item } from '@gearbox/domain';
+       border-radius: 8px;
+       padding: 0.75rem 1rem;
+     }
+-    .item-name {
++    .item-title {
+       margin: 0 0 0.25rem;
+       font-size: 1.1rem;
+     }

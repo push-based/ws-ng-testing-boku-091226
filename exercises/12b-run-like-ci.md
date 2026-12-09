@@ -1,0 +1,105 @@
+# Exercise: Run it like CI
+
+A suite that is green on your machine can still fail in a pipeline, because CI runs it with other settings. Here we'll run the end-to-end suite the way a pipeline does: with the CI settings, split into two shards, and merged into one report. Everything happens on your machine.
+
+## Goal
+
+A pipeline runs your suite differently from your machine. You'll know the differences and reproduce them locally.
+
+> [!NOTE]
+> The test counts in the checkpoints assume the earlier exercises without their bonus steps. On your own branch they can differ. What must hold: shard 1 plus shard 2 equals the merged total, and the merged total is 2 higher than the unsharded run.
+
+> [!WARNING]
+> `reuseExistingServer` is on. Stop servers that are still running from earlier exercises before you start: `npm run doctor` must print `✔ Port 4200 free` and `✔ Port 3333 free`.
+
+## 1. Read the workflow
+
+Open `.github/workflows/ci.yml`. Find the commands the job runs, in order, and what it keeps when a run fails.
+
+<details>
+  <summary>Answer: the steps of the CI job</summary>
+
+1. `npm ci` installs the dependencies. It does not install browsers.
+2. `npx playwright install --with-deps chromium` installs the one browser the job tests with.
+3. `npx nx run-many -t lint test build` runs the fast checks first.
+4. `npx nx e2e gearbox-e2e -- --project=chromium` runs the end-to-end tests.
+5. When a step fails, the HTML report and the test output (with traces) are uploaded as an artifact.
+
+</details>
+
+Checkpoint: you can name the step that installs the browser and the condition of the upload step (`if: failure()`).
+
+## 2. Run with the CI settings
+
+Pipelines set the environment variable `CI`. The Playwright preset of this workspace reads it. Add a script to `package.json` that sets it:
+
+```jsonc
+// package.json, inside "scripts"
+"e2e:ci": "node tools/with-env.mjs CI=1 -- nx e2e gearbox-e2e --skip-nx-cache --output-style=stream -- --project=chromium",
+```
+
+Before you run it, predict what changes with `CI` set. Write down your guess for four things: the number of workers, retries, `test.only`, and the reports that are written. Then run it:
+
+```bash
+npm run e2e:ci
+```
+
+Checkpoint: `npm run e2e:ci` → `Running 15 tests using 1 worker` and `15 passed`; the folder `dist/.playwright/apps/gearbox-e2e/blob-report` exists.
+
+<details>
+  <summary>Answer: what CI changes</summary>
+
+With `CI` set, the preset uses one worker, retries a failed test twice, forbids `test.only`, and writes a blob report next to the HTML report. Without it you saw several workers, no retries and no blob report.
+
+</details>
+
+## 3. Break it: a forgotten `test.only`
+
+In `apps/gearbox-e2e/src/example.spec.ts` change `test(` to `test.only(`. On a laptop this runs one test and skips the rest. Run the CI script, then remove the `.only` and run it again.
+
+Checkpoint: `npm run e2e:ci` with the break → `Error: item focused with '.only' is not allowed due to the 'forbidOnly' option`, and no test runs; restored → `15 passed`.
+
+## 4. Two shards
+
+A shard is a slice of the suite. Two machines can each run one. Every shard writes a blob report; we give each its own file so the second run does not overwrite the first.
+
+```bash
+node tools/with-env.mjs PLAYWRIGHT_BLOB_OUTPUT_FILE=blob-shards/shard-1.zip -- npm run e2e:ci -- --shard=1/2
+node tools/with-env.mjs PLAYWRIGHT_BLOB_OUTPUT_FILE=blob-shards/shard-2.zip -- npm run e2e:ci -- --shard=2/2
+```
+
+Checkpoint: the two commands above → the first prints `Running 9 tests using 1 worker, shard 1 of 2` and `9 passed`, the second `Running 8 tests using 1 worker, shard 2 of 2` and `8 passed`.
+
+Checkpoint: `ls apps/gearbox-e2e/blob-shards` → `shard-1.zip` and `shard-2.zip`.
+
+<details>
+  <summary>Answer: why 9 + 8 = 17 and not 15</summary>
+
+The `setup` project signs in the two users. Both shards depend on it, so its two tests run in each shard.
+
+</details>
+
+## 5. Merge the reports
+
+```bash
+npx playwright merge-reports --reporter list apps/gearbox-e2e/blob-shards
+npx playwright merge-reports --reporter html apps/gearbox-e2e/blob-shards
+```
+
+Open the merged report with `npx playwright show-report playwright-report` and find a test from each shard.
+
+Checkpoint: `npx playwright merge-reports --reporter list apps/gearbox-e2e/blob-shards` → the output ends with `17 passed`.
+
+Checkpoint: `ls playwright-report` → `index.html` (the HTML merge writes the folder `playwright-report` in the repository root).
+
+## 6. Keep the output out of git
+
+Add two lines to `.gitignore`:
+
+```gitignore
+# .gitignore
+blob-shards
+/playwright-report
+```
+
+Checkpoint: `git status --short` → `package.json` and `.gitignore` are among the changes, and neither `blob-shards` nor `playwright-report` appears.

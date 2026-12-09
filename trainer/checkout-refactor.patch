@@ -1,0 +1,41 @@
+diff --git a/libs/domain/src/lib/checkout.service.ts b/libs/domain/src/lib/checkout.service.ts
+index 558bf90..0a9cafd 100644
+--- a/libs/domain/src/lib/checkout.service.ts
++++ b/libs/domain/src/lib/checkout.service.ts
+@@ -12,6 +12,14 @@ export interface AuditLog {
+ export type CheckoutResult =
+   { ok: true; chargeId: string; cents: number } | { ok: false; reason: string };
+ 
++export interface CheckoutRequest {
++  item: Item;
++  user: string;
++  from: string;
++  to: string;
++  member?: boolean;
++}
++
+ export class CheckoutService {
+   private readonly payments: PaymentGateway;
+   private readonly audit: AuditLog;
+@@ -21,18 +29,13 @@ export class CheckoutService {
+     this.audit = audit;
+   }
+ 
+-  async checkout(
+-    item: Item,
+-    user: string,
+-    from: string,
+-    to: string,
+-    member = false,
+-  ): Promise<CheckoutResult> {
++  async checkout(request: CheckoutRequest): Promise<CheckoutResult> {
++    const { item, user, from, to, member = false } = request;
+     if (!item.available) return { ok: false, reason: 'unavailable' };
+     const cents = rentalFee(item, from, to, { member });
+     try {
+       const charge = await this.payments.charge(user, cents);
+-      this.audit.record('checkout', { user, itemId: item.id, cents });
++      this.audit.record('checkout.completed', { user, itemId: item.id, cents });
+       return { ok: true, chargeId: charge.id, cents };
+     } catch (error) {
+       this.audit.record('payment-failed', { user, itemId: item.id, cents });

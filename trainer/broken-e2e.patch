@@ -1,0 +1,59 @@
+diff --git a/apps/gearbox-e2e/src/catalog-count.spec.ts b/apps/gearbox-e2e/src/catalog-count.spec.ts
+new file mode 100644
+index 0000000..58ed757
+--- /dev/null
++++ b/apps/gearbox-e2e/src/catalog-count.spec.ts
+@@ -0,0 +1,11 @@
++import { test, expect } from '@playwright/test';
++
++test('the catalog is full after signing in', async ({ page }) => {
++  await page.goto('/login');
++  await page.getByLabel('Username').fill('member');
++  await page.getByLabel('Password').fill('member');
++  await page.getByRole('button', { name: 'Log in' }).click();
++  await expect(page).toHaveURL(/\/catalog/);
++
++  expect(await page.getByRole('listitem').count()).toBeGreaterThan(30);
++});
+diff --git a/apps/gearbox-e2e/src/rentals-list.spec.ts b/apps/gearbox-e2e/src/rentals-list.spec.ts
+new file mode 100644
+index 0000000..e9d8cb0
+--- /dev/null
++++ b/apps/gearbox-e2e/src/rentals-list.spec.ts
+@@ -0,0 +1,17 @@
++import { test, expect } from '@playwright/test';
++
++test('a member sees their four rentals', async ({ page }) => {
++  await page.goto('/login');
++  await page.getByLabel('Username').fill('member');
++  await page.getByLabel('Password').fill('member');
++  await page.getByRole('button', { name: 'Log in' }).click();
++  await expect(page).toHaveURL(/\/catalog/);
++
++  await page.goto('/rentals');
++
++  const rows = page.getByRole('listitem');
++  await expect(rows.filter({ hasText: 'Mirrorless body' })).toBeVisible();
++  await expect(rows.filter({ hasText: '35mm prime lens' })).toBeVisible();
++  await expect(rows.filter({ hasText: 'Telephoto zoom' })).toBeVisible();
++  await expect(rows.filter({ hasText: 'Action cam' })).toBeVisible();
++});
+diff --git a/apps/gearbox-e2e/src/search-box.spec.ts b/apps/gearbox-e2e/src/search-box.spec.ts
+new file mode 100644
+index 0000000..a925940
+--- /dev/null
++++ b/apps/gearbox-e2e/src/search-box.spec.ts
+@@ -0,0 +1,13 @@
++import { test, expect } from '@playwright/test';
++
++test('typing in the search box narrows the catalog', async ({ page }) => {
++  await page.goto('/login');
++  await page.getByLabel('Username').fill('member');
++  await page.getByLabel('Password').fill('member');
++  await page.getByRole('button', { name: 'Log in' }).click();
++  await expect(page).toHaveURL(/\/catalog/);
++
++  await page.getByRole('textbox', { name: 'Search gear' }).fill('tent');
++
++  await expect(page.getByRole('listitem')).toHaveCount(1);
++});

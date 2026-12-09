@@ -1,0 +1,25 @@
+{
+  "name": "legacy",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/legacy/src",
+  "prefix": "gb",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:ng-packagr-lite",
+      "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "project": "libs/legacy/ng-package.json",
+        "tsConfig": "libs/legacy/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/legacy/tsconfig.lib.prod.json"
+        },
+        "development": {}
+      }
+    }
+  }
+}
