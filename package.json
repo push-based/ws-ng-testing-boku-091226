@@ -9,6 +9,7 @@
     "start": "nx run-many -t serve -p gearbox-api,gearbox",
     "e2e:slow": "node tools/with-env.mjs GEARBOX_DELAY_MS=400 -- nx e2e gearbox-e2e --skip-nx-cache --output-style=stream -- --project=chromium",
     "e2e:jitter": "node tools/with-env.mjs GEARBOX_JITTER=1 -- nx e2e gearbox-e2e --skip-nx-cache --output-style=stream -- --project=chromium",
+    "e2e:ci": "node tools/with-env.mjs CI=1 -- nx e2e gearbox-e2e --skip-nx-cache --output-style=stream -- --project=chromium",
     "mutate": "nx run domain:mutate"
   },
   "private": true,
