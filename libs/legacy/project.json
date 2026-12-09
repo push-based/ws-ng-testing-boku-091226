@@ -23,7 +23,7 @@
     },
     "test": {
       "executor": "@nx/angular:unit-test",
-      "options": { "watch": false, "exclude": ["**/*.jest.spec.ts"] }
+      "options": { "watch": false }
     }
   }
 }
