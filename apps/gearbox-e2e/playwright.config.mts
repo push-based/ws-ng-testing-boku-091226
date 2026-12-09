@@ -24,6 +24,8 @@ const baseURL = process.env['BASE_URL'] || getReadyUrl('http://localhost:4200');
  */
 export default defineConfig({
   ...nxE2EPreset(import.meta.dirname, { testDir: './src' }),
+  /* A test that fails and then passes on retry is reported as flaky. Fail the run for it. */
+  failOnFlakyTests: true,
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     baseURL,

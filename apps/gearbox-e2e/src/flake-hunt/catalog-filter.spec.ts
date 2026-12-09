@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-// A flaky spec: green on every laptop, red in CI about one run in three.
-// Not collected yet: Playwright only runs *.spec.ts files (exercise 12a renames this one).
+// Exercise 12a: this spec was green on every laptop and red in CI about one run in three.
 test('the category filter narrows the catalog', async ({ page }) => {
   await page.goto('/login');
   await page.getByLabel('Username').fill('member');
@@ -10,8 +9,6 @@ test('the category filter narrows the catalog', async ({ page }) => {
   await expect(page).toHaveURL(/\/catalog/);
 
   await page.getByLabel('Category').selectOption('tools');
-  await page.waitForTimeout(200); // let the list refresh
 
-  const names = await page.getByRole('heading', { level: 2 }).allInnerTexts();
-  expect(names).toHaveLength(8);
+  await expect(page.getByRole('heading', { level: 2 })).toHaveCount(8);
 });

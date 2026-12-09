@@ -1,9 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-// Written on 18 November 2026, when "due today" was true. The rentals are mocked, so the data is fixed.
-// The date is not: the badge compares the due day with the day the test runs.
-// Not collected yet: Playwright only runs *.spec.ts files (exercise 12a renames this one).
+// The rentals are mocked and the clock is fixed, so "today" is the same on every day the test runs.
 test('due badges follow the due date', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-18T12:00:00Z'));
   await page.route('**/api/rentals', (route) =>
     route.fulfill({
       json: [
