@@ -1,18 +1,23 @@
-import { TestBed, fakeAsync, tick, waitForAsync } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { LegacyBadge } from './legacy-badge';
 
-describe('LegacyBadge (Jasmine, zone.js helpers)', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      imports: [LegacyBadge],
-    }).compileComponents();
-  }));
+describe('LegacyBadge', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+  });
 
-  it('shows ready after the timer (fakeAsync)', fakeAsync(() => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('shows ready after the timer', async () => {
     const fixture = TestBed.createComponent(LegacyBadge);
-    fixture.detectChanges();
-    tick(100);
-    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.textContent).toContain('loading');
+
+    await vi.advanceTimersByTimeAsync(100);
+    await fixture.whenStable();
+
     expect(fixture.nativeElement.textContent).toContain('ready');
-  }));
+  });
 });

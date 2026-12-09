@@ -33,8 +33,5 @@ describe('RentalNotifier (Jasmine)', () => {
     expect(notifier.notifyDue('member', 'Tripod')).toBe(false);
   });
 
-  it.skip('retries on a bounced mail', () => {
-    // TODO: vitest-migration: The pending() function was converted to a skipped test (`it.skip`). See: https://vitest.dev/api/vi.html#it-skip
-    // pending('retry is not implemented yet');
-  });
+  it.todo('retries on a bounced mail');
 });
