@@ -50,9 +50,13 @@ export default defineConfig({
     },
   ],
   projects: [
+    // Runs first: signs in once per role and saves the browser state to .auth/.
+    { name: 'setup', testMatch: /.*\.setup\.ts/ },
+
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
+      dependencies: ['setup'],
     },
 
     {
@@ -68,6 +72,7 @@ export default defineConfig({
     {
       name: 'mobile-chrome',
       use: { ...devices['Pixel 5'] },
+      dependencies: ['setup'],
     },
 
     // Uncomment for mobile Safari support

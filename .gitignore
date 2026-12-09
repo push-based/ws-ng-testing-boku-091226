@@ -60,3 +60,6 @@ __screenshots__/
 # Stryker
 /reports
 .stryker-tmp
+
+# Playwright saved browser state (logins)
+.auth/
