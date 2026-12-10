@@ -35,7 +35,7 @@ Every command runs from the repository root.
 | 02a | [Coverage thresholds](02a-coverage-thresholds.md) | Vitest Fundamentals | make coverage a gate, and see why a branch can be open at 100 percent of lines |
 | 02b | [Table-driven fees](02b-table-driven-fees.md) | Vitest Fundamentals | write one table of cases with `test.for` |
 | 02c | [Module mocking](02c-module-mocking.md) | Vitest Fundamentals | replace a module with `vi.mock` and `vi.hoisted` in plain Vitest |
-| 03a | [Matcher poll](03a-matcher-poll.md) | Unit Testing Patterns | predict what `toBe`, `toEqual`, `toStrictEqual`, `toMatchObject` and `toThrow` accept |
+| 03a | [Matchers that can fail](03a-matchers.md) | Unit Testing Patterns | rewrite weak assertions with `toEqual`, `toMatchObject` and `toThrow` until each one fails on a real break |
 | 03b | [Stub and spy](03b-stub-and-spy.md) | Unit Testing Patterns | choose stub, spy or fake, and test the payment failure path |
 | 03c | [Controlling time](03c-controlling-time.md) | Unit Testing Patterns | use fake timers without leaking them into other tests |
 | 04a | [`RentDialog`](04a-rent-dialog.md) | Component Testing | test a standalone component through its DOM with `inputBinding` and `outputBinding` |

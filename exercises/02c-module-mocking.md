@@ -1,5 +1,5 @@
 <!-- exercise-nav-top -->
-[« 02b Table-driven fees](02b-table-driven-fees.md) · [Index](README.md) · [03a Matcher poll »](03a-matcher-poll.md)
+[« 02b Table-driven fees](02b-table-driven-fees.md) · [Index](README.md) · [03a Matchers that can fail »](03a-matchers.md)
 
 # Exercise: Module mocking
 
@@ -148,4 +148,4 @@ Checkpoint: `npx nx test domain --testNamePattern=formatDueLabel` with the break
 
 ---
 
-[« 02b Table-driven fees](02b-table-driven-fees.md) · [Index](README.md) · [03a Matcher poll »](03a-matcher-poll.md)
+[« 02b Table-driven fees](02b-table-driven-fees.md) · [Index](README.md) · [03a Matchers that can fail »](03a-matchers.md)

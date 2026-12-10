@@ -1,37 +1,24 @@
-// exercises/assets/03a-matchers.spec.ts
-// Exercise 03a. Copy this file to libs/domain/src/lib/matchers.poll.spec.ts, vote on all six, then run it.
+// libs/domain/src/lib/matchers.spec.ts
+// Exercise 03a. Copy this file to libs/domain/src/lib/matchers.spec.ts. Every assertion here is weak or wrong: rewrite them.
 import { PricingService } from './pricing.service';
 
-class Rental {
-  constructor(public id: number) {}
-}
+const service = new PricingService();
+const drill = { dailyRate: 1000 };
 
-const rental = { id: 1, status: 'open', user: 'member' };
-
-describe('matcher poll', () => {
-  it('1 toBe on two equal objects', () => {
-    expect({ id: 1 }).toBe({ id: 1 });
+describe('matchers', () => {
+  it('quotes three days of the drill', () => {
+    expect(service.quote(drill, 3)).toBe({
+      rentalCents: 3000,
+      depositCents: 3000,
+      totalCents: 6000,
+    });
   });
 
-  it('2 toEqual with an undefined property', () => {
-    expect({ id: 1, note: undefined }).toEqual({ id: 1 });
+  it('gives a customer with 5 rentals 10 percent off the rent', () => {
+    expect(service.quote(drill, 3, 5)).toBeTruthy();
   });
 
-  it('3 toStrictEqual with an undefined property', () => {
-    expect({ id: 1, note: undefined }).toStrictEqual({ id: 1 });
-  });
-
-  it('4 toEqual on a class instance and a plain object', () => {
-    expect(new Rental(1)).toEqual({ id: 1 });
-  });
-
-  it('5 toMatchObject with a subset', () => {
-    expect(rental).toMatchObject({ status: 'open' });
-  });
-
-  it('6 toThrow with an empty string', () => {
-    expect(() => new PricingService().quote({ dailyRate: 1000 }, 0)).toThrow(
-      '',
-    );
+  it('refuses a rental of zero days', () => {
+    expect(service.quote(drill, 0)).toThrow();
   });
 });

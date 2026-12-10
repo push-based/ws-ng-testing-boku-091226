@@ -1,5 +1,5 @@
 <!-- exercise-nav-top -->
-[« 03a Matcher poll](03a-matcher-poll.md) · [Index](README.md) · [03c Controlling time »](03c-controlling-time.md)
+[« 03a Matchers that can fail](03a-matchers.md) · [Index](README.md) · [03c Controlling time »](03c-controlling-time.md)
 
 # Exercise: Stub and spy
 
@@ -194,4 +194,4 @@ Only the audit-entry test fails: it compares the whole entry, event name include
 
 ---
 
-[« 03a Matcher poll](03a-matcher-poll.md) · [Index](README.md) · [03c Controlling time »](03c-controlling-time.md)
+[« 03a Matchers that can fail](03a-matchers.md) · [Index](README.md) · [03c Controlling time »](03c-controlling-time.md)
