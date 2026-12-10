@@ -10,5 +10,5 @@ export function isOverdue(
   now: Date,
 ): boolean {
   if (rental.returnedAt) return false;
-  return isoDay(now) >= rental.dueDate;
+  return isoDay(now) > rental.dueDate;
 }

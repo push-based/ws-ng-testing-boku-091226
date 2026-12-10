@@ -1,4 +1,8 @@
-import { Component, computed, input } from '@angular/core';
+import {
+  Component,
+  computed,
+  input,
+} from '@angular/core';
 import { formatDueLabel, isOverdue, type Rental } from '@gearbox/domain';
 
 /** Shows "Due today", "Overdue by 2 days", ... for a rental. */
