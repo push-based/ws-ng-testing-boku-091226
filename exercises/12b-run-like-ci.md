@@ -17,20 +17,18 @@ A pipeline runs your suite differently from your machine. You'll know the differ
 
 ## 1. Read the workflow
 
-Open `.github/workflows/ci.yml`. Find the commands the job runs, in order, and what it keeps when a run fails.
+Open `.github/workflows/ci.yml`. It has three jobs. Find what each job runs, which jobs run at the same time, and what the pipeline keeps when a test fails.
 
 <details>
-  <summary>Answer: the steps of the CI job</summary>
+  <summary>Answer: the three jobs</summary>
 
-1. `npm ci` installs the dependencies. It does not install browsers.
-2. `npx playwright install --with-deps chromium` installs the one browser the job tests with.
-3. `npx nx run-many -t lint test build` runs the fast checks first.
-4. `npx nx e2e gearbox-e2e -- --project=chromium` runs the end-to-end tests.
-5. When a step fails, the HTML report and the test output (with traces) are uploaded as an artifact.
+1. `checks` installs with `npm ci` and runs `npx nx affected -t lint typecheck test build`: only the projects a change touched, and the projects that depend on them. `nrwl/nx-set-shas` finds the commit to compare with. The Nx cache is kept between runs, and the "Run workflow" button runs `run-many` on every project instead.
+2. `e2e` runs twice at the same time, once per shard (`matrix.shard: [1, 2]`). It installs only Chromium (the browser is cached between runs), runs `npx nx affected -t e2e -- --project=chromium --shard=N/2` and uploads its blob report.
+3. `e2e-report` waits for both shards, merges their blob reports into one HTML report with the traces, and uploads it as the artifact `playwright-report`. You do the same by hand in steps 4 and 5.
 
 </details>
 
-Checkpoint: you can name the step that installs the browser and the condition of the upload step (`if: failure()`).
+Checkpoint: you can name the job that runs twice in parallel, and why it uploads a blob report instead of an HTML report (two HTML reports cannot be merged; blob reports can).
 
 ## 2. Run with the CI settings
 
