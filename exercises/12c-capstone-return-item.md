@@ -224,7 +224,7 @@ Review: which rubric row did you fail first, and what fixed it?
 
 1. **Three more specs** in `return-item.spec.ts`. _Undo_: click `rentalsPage.undoButton()`, the row is visible again. _Cancel_: open the dialog, click the _Cancel_ button, the row is still listed and the `alertdialog` is hidden. _An overdue item can be returned_: the row for "Mirrorless body" says "Overdue by", then return it and it is gone.
 2. **Run with a shuffled order.** The whole suite should stay green in a random order.
-3. **Push and get a CI run.** Push your branch and open a pull request, as in exercise 12b. The workflow runs the end-to-end tests with CI defaults: one worker and two retries. Because of `failOnFlakyTests`, a retry that was needed turns the job red.
+3. **Push and get a CI run.** Push your branch. The pull request from exercise 12b runs the pipeline again. The workflow runs the end-to-end tests with CI defaults: one worker and two retries. Because of `failOnFlakyTests`, a retry that was needed turns the job red.
 
 <details>
   <summary>Solution: the three extra specs</summary>

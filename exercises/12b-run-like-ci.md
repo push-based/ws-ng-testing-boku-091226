@@ -3,7 +3,7 @@
 
 # Exercise: Run it in CI
 
-A suite that is green on your machine has proven little until it runs for every change, on a clean machine, without you. Here we add the test steps to the workflow of this repository and let it check a pull request: first green, then red, with a report to open.
+A suite that is green on your machine has proven little until it runs for every change, on a clean machine, without you. Here we add the test steps to the workflow of this repository and let it check a pull request with the tests you wrote in this workshop: first green, then red, with a report to open.
 
 ## Goal
 
@@ -12,18 +12,16 @@ Your tests run in a pipeline for every pull request, and you can read a red run.
 > [!NOTE]
 > You need push access to the repository. Accept the invitation from your trainer first (it is in your GitHub notifications and in your email).
 
-> [!NOTE]
-> We work on a fresh branch from `main`, so the run does not depend on the state of your exercises. Your own work stays on the branch you are on now.
+## 1. Your work on a branch
 
-## 1. A branch for your pipeline
-
-Save your work, then create a branch from the latest `main`. Replace `<your-name>` with a short name of your own, here and in every later command:
+Put the state you have right now on a branch of your own, then bring in the latest `main`, which has the workflow. Replace `<your-name>` with a short name of your own, here and in every later command:
 
 ```bash
+git switch -c ci-<your-name>
 git add -A
-git commit -m "my work so far"
+git commit -m "my workshop tests"
 git fetch origin
-git switch -c ci-<your-name> origin/main
+git merge --no-edit origin/main
 ```
 
 Open `.github/workflows/ci.yml`. The job is ready except for the steps that run something. From top to bottom it:
@@ -67,7 +65,9 @@ git push -u origin ci-<your-name>
 
 Git prints a link that ends in `/pull/new/ci-<your-name>`. Open it and click _Create pull request_. Do not merge the pull request, now or later. On its page the check `CI / verify` appears. Click it to follow the log.
 
-Checkpoint: after about a minute the pull request shows a green check. In the log, the first step ends with `Successfully ran targets lint, typecheck, test, build for 7 projects`, and the end-to-end step prints `Running 5 tests using 1 worker` and `5 passed`.
+Checkpoint: after a few minutes the pull request shows a green check. In the log, the first step ends with `Successfully ran targets lint, typecheck, test, build for 7 projects`, and the end-to-end step starts with `Running … tests using 1 worker`: the tests of the repository plus your own.
+
+Is the check red? Then the pipeline found something your machine did not show you. Open the first red step, read which test or lint rule failed, fix it, then commit and push again until the check is green.
 
 All 7 projects ran because a change to the workflow file counts as a change to every project. On your machine the same suite used several workers. GitHub sets the environment variable `CI`, and the Playwright preset of this workspace reads it: one worker, two retries for a failed test, and no `test.only`.
 
@@ -80,7 +80,7 @@ git commit -am "break: the heading"
 git push
 ```
 
-Checkpoint: the run turns red in the end-to-end step, with `Expected substring: "Goodbye"`, `Retry #1`, `Retry #2`, and at the end `1 failed` and `4 passed`.
+Checkpoint: the run turns red in the end-to-end step, with `Expected substring: "Goodbye"`, `Retry #1`, `Retry #2`, and at the end `1 failed`.
 
 The test ran three times, because CI retries a failed test twice. The first retry records a trace. The last step of the job kept the report for you: open the _Summary_ page of the run, download the artifact `playwright-report` at the bottom, unzip it and open it:
 
@@ -112,24 +112,7 @@ git push
 
 Checkpoint: the pull request shows a green check again.
 
-Close the pull request without merging it (_Close pull request_ at the bottom of its page), and go back to your own work with `git switch -`.
-
-## 5. BONUS: your own work in CI
-
-> [!NOTE]
-> Optional. For when you finish early.
-
-Does the work of three days pass on a clean machine? Bring the workflow to your own branch and open a second pull request for it:
-
-```bash
-git switch -c work-<your-name>
-git merge ci-<your-name>
-git push -u origin work-<your-name>
-```
-
-If the merge reports a conflict, keep your version of the file. Open the pull request from the link Git prints, as before.
-
-Checkpoint: the run finishes. If it is red, the first red step names the test or the lint rule that does not survive a clean machine. Fix it and push again, or close the pull request without merging it.
+Leave the pull request open and do not merge it. From now on every push to your branch runs the pipeline again.
 
 <!-- exercise-nav -->
 
