@@ -3,11 +3,11 @@
 
 # Exercise: First Playwright run
 
-A one-shot read of the page passes when the page is quick and fails when it is not. In this exercise we'll run the Gearbox E2E suite through Nx, open the report, and replace the one assertion in the generated spec that reads the page only once.
+A one-shot read of the page passes when the page is quick and fails when it is not. In this exercise we'll run the Gearbox E2E suite through Nx, open the report, watch the tests in a real browser in three ways, and replace the one assertion in the generated spec that reads the page only once.
 
 ## Goal
 
-You start an end-to-end run yourself, and you can tell an assertion that retries from one that reads the page once.
+You start an end-to-end run yourself, headless, headed, in UI mode and in the debugger, and you can tell an assertion that retries from one that reads the page once.
 
 The counts on Day 3 assume that `apps/gearbox-e2e/src/price.spec.ts` is gone, as after exercise 01c. If you skipped 01c, delete the file now.
 
@@ -41,7 +41,49 @@ npx playwright show-report dist/.playwright/apps/gearbox-e2e/playwright-report
 
 Checkpoint: the report opens in your browser and lists 4 tests in 2 files. Stop it with `Ctrl+C`.
 
-## 2. Replace the one-shot read
+## 2. Watch it run
+
+So far no browser was visible: Playwright runs headless unless we ask. There are three ways to look inside. Each command is the one from step 1 plus one flag. `--skip-nx-cache` makes Nx start a real run every time, where it would otherwise replay the result of an earlier one.
+
+**Headed.** The browser is on screen while the tests run. `--workers=1` runs one test at a time, so the windows do not open all at once:
+
+```bash
+npx nx e2e gearbox-e2e --skip-nx-cache --output-style=stream -- --project=chromium --headed --workers=1
+```
+
+Checkpoint: Chromium opens and runs the four tests one after the other; the terminal shows `Running 4 tests using 1 worker` and `4 passed`.
+
+**UI mode.** A window with every test, a run button, and a recording of each run:
+
+```bash
+npx nx e2e gearbox-e2e --skip-nx-cache -- --project=chromium --ui
+```
+
+The tests are listed on the left, and nothing has run yet. Now:
+
+1. Click the ▶ button above the list (_Run all_, or `F5`).
+2. Click the test `lists the gear`. Its actions appear next to the list: the login, then the assertions.
+3. Click one of the actions. The page is shown as it was at that moment. Switch between the _Before_ and _After_ tabs above the page.
+4. Move the mouse along the timeline at the top to scrub through the whole test.
+
+The eye icon next to a test turns on watch mode: the test runs again every time you save a file.
+
+Checkpoint: after _Run all_ the sidebar shows `4/4 (100%) — 4 passed`. Close the window to end the command (or press `Ctrl+C` in the terminal).
+
+**Debugger.** One test, paused before its first action:
+
+```bash
+npx nx e2e gearbox-e2e --skip-nx-cache --output-style=stream -- --project=chromium example --debug
+```
+
+Two windows open: an empty browser, and the Playwright Inspector with the code of the test. Click _Step over_ (`F10`) once and watch the browser load the page. Then click _Resume_ (`F8`) to let the test finish.
+
+> [!NOTE]
+> Keep `--debug` at the end of the command. A word after it is read as its value.
+
+Checkpoint: after the first _Step over_ the browser shows "Welcome to Gearbox"; after _Resume_ both windows close and the terminal shows `1 passed`.
+
+## 3. Replace the one-shot read
 
 `apps/gearbox-e2e/src/example.spec.ts` was generated for us. Its assertion reads the heading once:
 
@@ -83,19 +125,23 @@ Checkpoint: `grep -n "expect(await" apps/gearbox-e2e/src/example.spec.ts` → no
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium` → `4 passed`.
 
-## 3. Break it
+## 4. Break it
 
-A test that cannot fail tells us nothing. Change `'Welcome'` to `'Goodbye'` in the spec and run only that file:
+A test that cannot fail tells us nothing. Change `'Welcome'` to `'Goodbye'` in the spec and run the whole suite:
 
 ```bash
-npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium example
+npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium
 ```
 
-Read the call log. The `N ×` line is the assertion retrying for 5 seconds. Then change the text back to `'Welcome'` and run the file again.
+Read the call log. The `N ×` line is the assertion retrying for 5 seconds.
 
-Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium example` with the break → `1 failed`, with `Expected substring: "Goodbye"`, `Received string:    "Welcome to Gearbox"`, `Timeout: 5000ms` and a call log line `N × locator resolved to <h1>Welcome to Gearbox</h1>`; restored → `1 passed`.
+Now look at the same failure in UI mode. Start it with the command from step 2, click _Run all_, and click the red test `has title`. The _Errors_ tab holds the message from the terminal, and the page next to it shows the heading the test found.
 
-## 4. BONUS: describe a locator and keep traces of failures
+Then change the text back to `'Welcome'` and run the suite again.
+
+Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium` with the break → `1 failed` and `3 passed`, with `Expected substring: "Goodbye"`, `Received string:    "Welcome to Gearbox"`, `Timeout: 5000ms` and a call log line `N × locator resolved to <h1>Welcome to Gearbox</h1>`; UI mode with the break → `4/4 (100%) — 3 passed, 1 failed`; restored → `4 passed`.
+
+## 5. BONUS: describe a locator and keep traces of failures
 
 > [!NOTE]
 > Optional. For when you finish early.
