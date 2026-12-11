@@ -5,6 +5,6 @@ test('has title', async ({ page }) => {
 
   // Expect h1 to contain a substring.
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Welcome',
+    'Goodbye',
   );
 });
