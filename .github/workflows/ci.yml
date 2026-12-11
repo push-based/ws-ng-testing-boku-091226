@@ -1,10 +1,10 @@
 name: CI
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
-  workflow_dispatch: # "Run workflow" button: checks every project, not only the affected ones
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,50 +17,26 @@ concurrency:
 
 env:
   NX_NO_CLOUD: true
-  NX_CACHE_DIRECTORY: .nx/cache # Nx 24 caches in ~/.nx by default; keep it in the workspace so actions/cache can store it
-  NX_RUN: ${{ github.event_name == 'workflow_dispatch' && 'run-many' || 'affected' }}
 
 jobs:
-  checks:
-    name: lint, typecheck, test, build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # nx affected compares against the base commit
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - uses: nrwl/nx-set-shas@v5
-      - uses: actions/cache@v6
-        with:
-          path: .nx/cache
-          key: nx-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ github.sha }}
-          restore-keys: nx-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
-      - run: npx nx $NX_RUN -t lint typecheck test build
-
-  e2e:
-    name: e2e (shard ${{ matrix.shard }}/2)
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false # let the other shard finish, so the report shows every failure
-      matrix:
-        shard: [1, 2]
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 0 # nx affected compares two commits, so it needs the history
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
       - run: npm ci
+
+      # Sets NX_BASE and NX_HEAD, the two commits that nx affected compares.
       - uses: nrwl/nx-set-shas@v5
 
+      # Chromium for the end-to-end tests. The download is cached between runs.
       - id: playwright
         run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
       - id: browsers
@@ -73,41 +49,15 @@ jobs:
       - if: steps.browsers.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
 
-      # CI=true (set by GitHub) switches the Playwright preset to 1 worker, 2 retries, forbidOnly and a blob report.
-      - run: npx nx $NX_RUN -t e2e -- --project=chromium --shard=${{ matrix.shard }}/2
+      # TODO (exercise 12b): run lint, typecheck, test and build for the affected projects
+      # TODO (exercise 12b): run the end-to-end tests for the affected projects, in Chromium only
 
+      # Keeps the Playwright report and the traces when a step above failed.
       - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
+        if: failure()
         with:
-          name: blob-report-${{ matrix.shard }}
-          path: dist/.playwright/apps/gearbox-e2e/blob-report
-          retention-days: 3
-          if-no-files-found: ignore # e2e was not affected
-
-  e2e-report:
-    name: e2e report
-    needs: e2e
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - uses: actions/download-artifact@v8
-        continue-on-error: true # no blob reports when e2e was not affected
-        with:
-          pattern: blob-report-*
-          path: all-blob-reports
-          merge-multiple: true
-      - if: hashFiles('all-blob-reports/*.zip') != ''
-        run: npx playwright merge-reports --reporter html ./all-blob-reports
-      - uses: actions/upload-artifact@v7
-        if: hashFiles('playwright-report/index.html') != ''
-        with:
-          name: playwright-report # HTML report with traces of every failed or retried test
-          path: playwright-report
-          retention-days: 14
+          name: playwright-report
+          path: |
+            dist/.playwright/apps/gearbox-e2e/playwright-report
+            dist/.playwright/apps/gearbox-e2e/test-output
+          if-no-files-found: ignore
