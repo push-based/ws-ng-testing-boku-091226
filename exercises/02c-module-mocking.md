@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 02b Table-driven fees](02b-table-driven-fees.md) · [Index](README.md) · [03a Matchers that can fail »](03a-matchers.md)
+
 # Exercise: Module mocking
 
 A test that depends on today's date passes today and fails next month. In this exercise we'll test `formatDueLabel`, which reads the date from the module `./clock`, and replace that module with `vi.mock`. This works in a plain Vitest project like `libs/domain`.
@@ -140,3 +143,9 @@ The run fails before any test runs, with `1 call in "src/lib/due-label.spec.ts" 
 In `due-label.ts` change `${-days}` to `${days}` in the overdue text, run the three tests, then undo it.
 
 Checkpoint: `npx nx test domain --testNamePattern=formatDueLabel` with the break → `1 failed | 2 passed`, with `Expected: "Overdue by 3 days"` and `Received: "Overdue by -3 days"`; restored → `3 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 02b Table-driven fees](02b-table-driven-fees.md) · [Index](README.md) · [03a Matchers that can fail »](03a-matchers.md)

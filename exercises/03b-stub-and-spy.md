@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 03a Matchers that can fail](03a-matchers.md) · [Index](README.md) · [03c Controlling time »](03c-controlling-time.md)
+
 # Exercise: Stub and spy
 
 Replace what is slow or outside your control, and assert on outcomes before interactions. We're going to test `CheckoutService` with a stub for the payment gateway and the provided in-memory fake for the audit log.
@@ -186,3 +189,9 @@ Checkpoint: `npx nx test domain --testNamePattern=CheckoutService` with the rena
 Only the audit-entry test fails: it compares the whole entry, event name included. The declined-payment test stays green, but its line `expect(audit.has('checkout')).toBe(false)` now asks about a name the service never writes. It would stay green even if a declined payment wrote `checkout.completed`. A check on the whole list holds after a rename: `expect(audit.entries.map((e) => e.event)).toEqual(['payment-failed'])`.
 
 </details>
+
+<!-- exercise-nav -->
+
+---
+
+[« 03a Matchers that can fail](03a-matchers.md) · [Index](README.md) · [03c Controlling time »](03c-controlling-time.md)

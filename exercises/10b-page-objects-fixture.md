@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 10a Rent journey](10a-rent-journey.md) · [Index](README.md) · [11a Network mocking »](11a-network-mocking.md)
+
 # Exercise: Page objects + fixture
 
 A spec should read like the story and say nothing about how the page is built. Page objects hold locators and actions, and every assertion stays in the spec. This time we'll move the steps of the rent journey into a page object, a component object for one catalog row, and a fixture that signs in for us.
@@ -72,7 +75,7 @@ export class CatalogPage {
 }
 ```
 
-Write the four methods with these names. Exercise 11a calls the first two.
+Write the four methods with these names.
 
 | Method | What it does |
 | --- | --- |
@@ -213,16 +216,7 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 
 Look at where the failure pointed. The object turns a wrong locator into one line to fix, in one place.
 
-Review: what did the fixture remove from the spec? What would you not hide in a page object?
-
-<details>
-  <summary>Answer: what moves and what stays</summary>
-
 The fixture removed the sign-in steps, the same five lines that every spec would otherwise repeat. The page object removed the locators for the search box and the list. Assertions stay in the spec, so the failure points at the line that states the expectation. Waits that matter to the story (the URL, the toast) also stay visible in the spec.
-
-Self-score: 1 point for each of "sign-in steps", "locators" and "assertions stay in the spec".
-
-</details>
 
 ## 6. BONUS: a seeded rental and the class-field trap
 
@@ -283,3 +277,9 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 5. Remove the `target` line.
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium heading-trap` with `"target": "ES2022"` → `1 failed`, with `TypeError: Cannot read properties of undefined (reading 'locator')`; fixed → `1 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 10a Rent journey](10a-rent-journey.md) · [Index](README.md) · [11a Network mocking »](11a-network-mocking.md)

@@ -5,7 +5,7 @@
   from `checkout` to `checkout.completed`. Tests that call the old signature break at compile time; tests that
   assert on the audit event name break at run time. Undo with `git apply -R trainer/checkout-refactor.patch`.
 
-- `rename-css.patch`: apply live in exercise 09c (`git apply trainer/rename-css.patch`). It renames five CSS classes in the app
+- `rename-css.patch`: the participants apply it in step 1 of exercise 09c (`git apply trainer/rename-css.patch`) and undo it in step 4. It renames five CSS classes in the app
   (`login-form`, `btn-primary`, `catalog-list`, `search-box`, `item-name`) and touches no spec: the old CSS-based
   `catalog-legacy.spec.ts` goes red, a spec written with role and label locators stays green. Undo with
   `git apply -R trainer/rename-css.patch`. The same change exists as the branch `trainer/rename-css`.

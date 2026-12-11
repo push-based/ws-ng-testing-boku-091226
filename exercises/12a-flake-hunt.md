@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 11c Debug a broken suite](11c-debug-broken-suite.md) · [Index](README.md) · [12b Run it in CI »](12b-run-like-ci.md)
+
 # Exercise: Flake hunt
 
 A flaky test is green on every laptop and red in CI now and then, and a retry that passes hides it. We're going to reproduce a flaky spec with the jittery API and fix it, fix a second spec that only fails because of today's date, and make a passing retry count as a failure.
@@ -177,3 +180,9 @@ npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium --shuffle --w
 ```
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium --shuffle --workers=1` → `Running 15 tests using 1 worker, shuffle seed …` and `15 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 11c Debug a broken suite](11c-debug-broken-suite.md) · [Index](README.md) · [12b Run it in CI »](12b-run-like-ci.md)

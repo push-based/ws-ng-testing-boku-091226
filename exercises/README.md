@@ -35,7 +35,7 @@ Every command runs from the repository root.
 | 02a | [Coverage thresholds](02a-coverage-thresholds.md) | Vitest Fundamentals | make coverage a gate, and see why a branch can be open at 100 percent of lines |
 | 02b | [Table-driven fees](02b-table-driven-fees.md) | Vitest Fundamentals | write one table of cases with `test.for` |
 | 02c | [Module mocking](02c-module-mocking.md) | Vitest Fundamentals | replace a module with `vi.mock` and `vi.hoisted` in plain Vitest |
-| 03a | [Matcher poll](03a-matcher-poll.md) | Unit Testing Patterns | predict what `toBe`, `toEqual`, `toStrictEqual`, `toMatchObject` and `toThrow` accept |
+| 03a | [Matchers that can fail](03a-matchers.md) | Unit Testing Patterns | rewrite weak assertions with `toEqual`, `toMatchObject` and `toThrow` until each one fails on a real break |
 | 03b | [Stub and spy](03b-stub-and-spy.md) | Unit Testing Patterns | choose stub, spy or fake, and test the payment failure path |
 | 03c | [Controlling time](03c-controlling-time.md) | Unit Testing Patterns | use fake timers without leaking them into other tests |
 | 04a | [`RentDialog`](04a-rent-dialog.md) | Component Testing | test a standalone component through its DOM with `inputBinding` and `outputBinding` |
@@ -62,5 +62,5 @@ Every command runs from the repository root.
 | 11b | [Auth state per role](11b-auth-state-per-role.md) | Authentication | log in once and reuse the state per role |
 | 11c | [Debug a broken suite](11c-debug-broken-suite.md) | Debugging Playwright Tests | find a wrong locator and wrong data with the trace viewer |
 | 12a | [Flake hunt](12a-flake-hunt.md) | Flaky Tests and CI | reproduce a flaky test, expose it with `--repeat-each` and fix it |
-| 12b | [Run it like CI](12b-run-like-ci.md) | Flaky Tests and CI | run the suite with CI settings, split it into shards and merge the reports |
+| 12b | [Run it in CI](12b-run-like-ci.md) | Flaky Tests and CI | add the test steps to a GitHub Actions workflow, and read a red pull request run with its report |
 | 12c | [Capstone: return an item](12c-capstone-return-item.md) | Capstone and Wrap-Up | write two specs for returning an item, with page objects and mocking |

@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 06a Guard with DI](06a-guard-with-di.md) · [Index](README.md) · [06c `httpResource` component »](06c-httpresource-component.md)
+
 # Exercise: `ItemsApi` HTTP
 
 A test of an HTTP service should decide what the server answers, and notice a request that nobody answered. Here we'll test `ItemsApi` with `HttpTestingController`, which replaces the network.
@@ -124,7 +127,7 @@ Checkpoint: `npx nx test data-access --filter=ItemsApi` → `2 passed`.
 
 ## 3. Forget a request on purpose
 
-What happens when a test never matches its request? Write down which of the two tests you expect to fail, and why. Then, in the first test, delete the whole line with `http.expectOne(…).flush(…)`, together with the assertion after it, and run the two tests. Then restore the test.
+What happens when a test never matches its request? Try it: in the first test, delete the whole line with `http.expectOne(…).flush(…)`, together with the assertion after it, and run the two tests. Read both failures, then restore the test.
 
 Checkpoint: `npx nx test data-access --filter=ItemsApi` → the first test fails with `Expected no open requests, found 1: GET /api/items/7` and the second fails with `Cannot configure the test module when the test module has already been instantiated`; after the restore `2 passed`.
 
@@ -168,3 +171,9 @@ it('sends the search term as a query parameter', async () => {
 </details>
 
 Checkpoint: `npx nx test data-access --filter=ItemsApi` → `3 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 06a Guard with DI](06a-guard-with-di.md) · [Index](README.md) · [06c `httpResource` component »](06c-httpresource-component.md)

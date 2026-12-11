@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 06e Signal store](06e-signal-store.md) · [Index](README.md) · [07b Fix the traps »](07b-fix-the-traps.md)
+
 # Exercise: Run the schematic
 
 A migration tool converts syntax, not meaning, so every result needs a human look. In this exercise we'll migrate the Jasmine specs in `libs/legacy` with Angular's refactor schematic and look at what it left behind.
@@ -142,3 +145,9 @@ npx prettier --write libs/legacy
 ```
 
 Checkpoint: `npx nx test legacy` → `Test Files  1 failed | 3 passed` and `Tests  6 passed | 1 skipped`, as in step 4.
+
+<!-- exercise-nav -->
+
+---
+
+[« 06e Signal store](06e-signal-store.md) · [Index](README.md) · [07b Fix the traps »](07b-fix-the-traps.md)

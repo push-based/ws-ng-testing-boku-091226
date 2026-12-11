@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 01c Push it down](01c-push-it-down.md) · [Index](README.md) · [02b Table-driven fees »](02b-table-driven-fees.md)
+
 # Exercise: Coverage thresholds
 
 Coverage that nobody enforces is a number on a screen, and a number on lines can hide an untested branch. We're going to turn the coverage of `fees.ts` into a gate and close the gap it finds.
@@ -128,3 +131,9 @@ Checkpoint: you found the marked branch on line 21 and named a test that would t
 The report marks the member side of `options.member ? … : base` with "branch not covered". No test rents as a member yet. The member row you add in exercise 02b covers it.
 
 </details>
+
+<!-- exercise-nav -->
+
+---
+
+[« 01c Push it down](01c-push-it-down.md) · [Index](README.md) · [02b Table-driven fees »](02b-table-driven-fees.md)

@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 08a Review AI-written tests](08a-review-ai-written-tests.md) · [Index](README.md) · [09a First Playwright run »](09a-first-playwright-run.md)
+
 # Exercise: Kill the survivors (bonus)
 
 Mutation testing changes the code one operator at a time and runs the tests. A change that no test notices usually points at a missing test. We're going to measure the AI spec of `PricingService` with Stryker and write the tests it lacks.
@@ -145,3 +148,9 @@ Checkpoint: `npx nx run domain:mutate` → in the table at the end, `clock.ts` s
 `clock.ts` has no tests at all, so its mutants are not survivors but `no cov`: no test even runs that code. The same holds for `money.ts` if you skipped exercise 01c. `clock.ts` only returns today's date, so there is little to gain. Start with the tested file that has the lowest score and read its `[Survived]` blocks as in step 2: these are rules a user depends on and no test checks.
 
 </details>
+
+<!-- exercise-nav -->
+
+---
+
+[« 08a Review AI-written tests](08a-review-ai-written-tests.md) · [Index](README.md) · [09a First Playwright run »](09a-first-playwright-run.md)

@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 10b Page objects + fixture](10b-page-objects-fixture.md) · [Index](README.md) · [11b Auth state per role »](11b-auth-state-per-role.md)
+
 # Exercise: Network mocking
 
 Some states the real backend will not show on demand: an empty list, a failing API. `page.route` sits between the page and the network and answers the request itself. We're going to use it to test both states of the catalog.
@@ -6,13 +9,11 @@ Some states the real backend will not show on demand: an empty list, a failing A
 
 Some states the backend never shows on demand. You'll produce them yourself by answering the page's requests.
 
-The spec uses the `catalogPage` fixture from exercise 10b.
-
 > [!WARNING]
 > Register the route before the action that triggers the request. A route added after the request has gone out never sees it.
 
 > [!TIP]
-> The signed-in `catalogPage` fixture from 10b has already loaded the real catalog when your test starts. To make the page ask again, call `catalogPage.goto()` or `catalogPage.search(...)` after you register the route.
+> The start file signs in before each test, so the real catalog has already loaded when your test starts. To make the page ask again, reload it or type into the search field after you register the route.
 
 ## 1. Mock an empty catalog
 
@@ -20,14 +21,23 @@ The catalog calls `GET /api/items`, with a query string when you search. We answ
 
 ```ts
 // apps/gearbox-e2e/src/catalog-states.spec.ts
-import { test, expect } from './fixtures';
+import { test, expect } from '@playwright/test';
 
-test('an empty catalog shows the empty state', async ({ page, catalogPage }) => {
+// Signs in as the member. When a test starts, the catalog has already loaded the real items.
+test.beforeEach(async ({ page }) => {
+  await page.goto('/login');
+  await page.getByLabel('Username').fill('member');
+  await page.getByLabel('Password').fill('member');
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByRole('heading', { name: 'Catalog' })).toBeVisible();
+});
+
+test('an empty catalog shows the empty state', async ({ page }) => {
   await page.route(/* a glob for the items endpoint */, (route) =>
     route.fulfill({ json: [] }),
   );
 
-  await catalogPage.goto();
+  await page.reload();
 
   await expect(/* the empty-state text */).toBeVisible();
 });
@@ -38,12 +48,10 @@ test('an empty catalog shows the empty state', async ({ page, catalogPage }) => 
 
 ```ts
 // apps/gearbox-e2e/src/catalog-states.spec.ts
-import { test, expect } from './fixtures';
-
-test('an empty catalog shows the empty state', async ({ page, catalogPage }) => {
+test('an empty catalog shows the empty state', async ({ page }) => {
   await page.route('**/api/items*', (route) => route.fulfill({ json: [] }));
 
-  await catalogPage.goto();
+  await page.reload();
 
   await expect(page.getByText('No gear matches your search.')).toBeVisible();
 });
@@ -55,17 +63,17 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 
 ## 2. Mock a 500
 
-Add a second test to the file. Answer the items request with `route.fulfill({ status: 500, json: { message: 'boom' } })`, then search with `catalogPage.search('drill')`. Expect the element with the role `alert` to contain `Could not load the catalog.`
+Add a second test to the file. Answer the items request with `route.fulfill({ status: 500, json: { message: 'boom' } })`, then search: `page.getByLabel('Search gear').fill('drill')`. Expect the element with the role `alert` to contain `Could not load the catalog.`
 
 <details>
   <summary>Solution: the error-banner test</summary>
 
 ```ts
 // apps/gearbox-e2e/src/catalog-states.spec.ts
-test('a failing API shows the error banner', async ({ page, catalogPage }) => {
+test('a failing API shows the error banner', async ({ page }) => {
   await page.route('**/api/items*', (route) => route.fulfill({ status: 500, json: { message: 'boom' } }));
 
-  await catalogPage.search('drill');
+  await page.getByLabel('Search gear').fill('drill');
 
   await expect(page.getByRole('alert')).toContainText('Could not load the catalog.');
 });
@@ -79,7 +87,7 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 
 ## 3. Break it: a glob without the trailing star
 
-Change the glob in both tests to `'**/api/items'`, without the `*` at the end. Write down first: which of the two tests still passes, and why? Then run the file. Restore the `*` in both tests and run it again.
+Change the glob in both tests to `'**/api/items'`, without the `*` at the end. Run the file and read which test fails. Restore the `*` in both tests and run it again.
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium catalog-states` with the break → `1 failed`, `1 passed`; restored → `2 passed`.
 
@@ -89,8 +97,6 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 The empty-state test still passes: its request has no query string (`/api/items`), so the glob matches it. The search request is `/api/items?q=drill`. A glob must match the whole URL, and without the trailing `*` it does not match the query string. The mock never fired, the real API answered, and no banner appeared: the failure shows `Locator: getByRole('alert')` and `element(s) not found`. Nothing in the output says that a route was not used: the only symptom is the missing element.
 
 </details>
-
-Review: which of your two mocks would you delete if the real backend could produce that state on demand?
 
 ## 4. BONUS: observe, modify, record
 
@@ -109,32 +115,32 @@ Add four more tests to `catalog-states.spec.ts`. Each one uses another tool of t
 
 ```ts
 // apps/gearbox-e2e/src/catalog-states.spec.ts
-test('route.fetch then modify', async ({ page, catalogPage }) => {
+test('route.fetch then modify', async ({ page }) => {
   await page.route('**/api/items*', async (route) => {
     const response = await route.fetch();
     const items = await response.json();
     items[0].name = 'Renamed by the route';
     await route.fulfill({ response, json: items });
   });
-  await catalogPage.goto();
+  await page.reload();
   await expect(page.getByRole('heading', { level: 2 }).first()).toHaveText('Renamed by the route');
 });
 
-test('waitForResponse', async ({ page, catalogPage }) => {
+test('waitForResponse', async ({ page }) => {
   const response = page.waitForResponse((r) => r.url().includes('/api/items?q=drill') && r.ok());
-  await catalogPage.search('drill');
+  await page.getByLabel('Search gear').fill('drill');
   expect((await response).status()).toBe(200);
 });
 
-test('a dropped connection shows the error banner', async ({ page, catalogPage }) => {
+test('a dropped connection shows the error banner', async ({ page }) => {
   await page.route('**/api/items*', (route) => route.abort());
-  await catalogPage.search('drill');
+  await page.getByLabel('Search gear').fill('drill');
   await expect(page.getByRole('alert')).toContainText('Could not load the catalog.');
 });
 
-test('the catalog from a HAR', async ({ page, catalogPage }) => {
+test('the catalog from a HAR', async ({ page }) => {
   await page.routeFromHAR('hars/items.har', { url: '**/api/items*', update: true });
-  await catalogPage.search('drill');
+  await page.getByLabel('Search gear').fill('drill');
   await expect(page.getByRole('listitem')).toHaveCount(1);
 });
 ```
@@ -146,3 +152,9 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 Checkpoint: `ls apps/gearbox-e2e/hars` → `items.har` and one `.json` file that holds the response body.
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium catalog-states` with `update: false` → `6 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 10b Page objects + fixture](10b-page-objects-fixture.md) · [Index](README.md) · [11b Auth state per role »](11b-auth-state-per-role.md)

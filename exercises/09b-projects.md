@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 09a First Playwright run](09a-first-playwright-run.md) · [Index](README.md) · [09c Locators »](09c-locators.md)
+
 # Exercise: Projects
 
 A Playwright project is a named set of options, so one spec file can run as a desktop browser and as a phone without being copied. Let's add a mobile project to the config and tell `getByTestId` which attribute to read.
@@ -108,3 +111,9 @@ Add `default: false` to the `mobile-chrome` project. A plain `--list` stops show
 Checkpoint: `npx playwright test --list -c apps/gearbox-e2e/playwright.config.mts` with `default: false` → `Total: 12 tests in 2 files`, and no `[mobile-chrome]` line.
 
 Checkpoint: `npx playwright test --list -c apps/gearbox-e2e/playwright.config.mts --project=mobile-chrome` → `Total: 4 tests in 2 files`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 09a First Playwright run](09a-first-playwright-run.md) · [Index](README.md) · [09c Locators »](09c-locators.md)

@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 00 Project setup (pre-work)](00-project-setup.md) · [Index](README.md) · [01b First test: `isOverdue` »](01b-first-test-isoverdue.md)
+
 # Exercise: Smoke
 
 A fast first run tells you that the setup works before any test is written. Let's run every test level of Gearbox once: unit, component and end-to-end.
@@ -40,3 +43,9 @@ Checkpoint: you can answer the three questions above out loud to your neighbour.
 | `fees.spec.ts` | only a function call (`rentalFee`, `lateFee`) | unit |
 
 </details>
+
+<!-- exercise-nav -->
+
+---
+
+[« 00 Project setup (pre-work)](00-project-setup.md) · [Index](README.md) · [01b First test: `isOverdue` »](01b-first-test-isoverdue.md)

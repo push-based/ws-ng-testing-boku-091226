@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 01a Smoke](01a-smoke.md) · [Index](README.md) · [01c Push it down »](01c-push-it-down.md)
+
 # Exercise: First test: `isOverdue`
 
 Bugs like to sit on boundaries: the first day, the last item, the exact limit. We're going to write the first test of the workshop and catch such a bug in `isOverdue`.
@@ -156,3 +159,9 @@ it('is never overdue once the item is returned', () => {
 ```
 
 </details>
+
+<!-- exercise-nav -->
+
+---
+
+[« 01a Smoke](01a-smoke.md) · [Index](README.md) · [01c Push it down »](01c-push-it-down.md)

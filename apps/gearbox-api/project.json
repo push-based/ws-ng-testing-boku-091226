@@ -24,7 +24,7 @@
       "cache": true,
       "inputs": ["default"],
       "options": {
-        "command": "node --test apps/gearbox-api/src/",
+        "command": "node --test \"apps/gearbox-api/src/**/*.test.ts\"",
         "cwd": "{workspaceRoot}"
       }
     }

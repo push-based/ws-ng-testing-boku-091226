@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 12b Run it in CI](12b-run-like-ci.md) · [Index](README.md)
+
 # Exercise: Capstone: return an item
 
 The best check of what you learned is a feature that nobody prepared for you. In pairs, we're going to write the E2E tests for one we have not touched yet: a member returns a rented item on `/rentals`. We use what the day taught: role locators, retrying assertions, page objects through a fixture, saved login state and a mocked error.
@@ -221,7 +224,7 @@ Review: which rubric row did you fail first, and what fixed it?
 
 1. **Three more specs** in `return-item.spec.ts`. _Undo_: click `rentalsPage.undoButton()`, the row is visible again. _Cancel_: open the dialog, click the _Cancel_ button, the row is still listed and the `alertdialog` is hidden. _An overdue item can be returned_: the row for "Mirrorless body" says "Overdue by", then return it and it is gone.
 2. **Run with a shuffled order.** The whole suite should stay green in a random order.
-3. **Push and get a CI run.** The workflow `.github/workflows/ci.yml` runs `npx nx e2e gearbox-e2e -- --project=chromium` with CI defaults: one worker and two retries. Because of `failOnFlakyTests`, a retry that was needed turns the job red.
+3. **Push and get a CI run.** Push your branch and open a pull request, as in exercise 12b. The workflow runs the end-to-end tests with CI defaults: one worker and two retries. Because of `failOnFlakyTests`, a retry that was needed turns the job red.
 
 <details>
   <summary>Solution: the three extra specs</summary>
@@ -263,3 +266,9 @@ test('an overdue item can be returned', async ({ rentalsPage }) => {
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium return-item` → `7 passed` (2 setup tests and five specs).
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium --shuffle --workers=1` → `20 passed`, and the output names the shuffle seed.
+
+<!-- exercise-nav -->
+
+---
+
+[« 12b Run it in CI](12b-run-like-ci.md) · [Index](README.md)

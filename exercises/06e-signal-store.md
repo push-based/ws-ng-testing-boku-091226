@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 06d Search stream marbles (bonus)](06d-search-stream-marbles.md) · [Index](README.md) · [07a Run the schematic »](07a-run-the-schematic.md)
+
 # Exercise: Signal store
 
 Signals and computed values can be read directly in a test. An effect runs later, so it needs a closer look. We're going to test `RentalBasket`, a service with one `signal`, two `computed` values and one `effect` that writes the basket to `localStorage`.
@@ -126,3 +129,9 @@ A signal and a `computed` are values: reading them gives the current result at o
 In `rental-basket.ts`, in `add`, replace the line `...lines.filter((l) => l.itemId !== line.itemId),` with `...lines,`. Run the tests, then undo the change.
 
 Checkpoint: `npx nx test data-access --filter=RentalBasket`: with the break → `1 failed | 2 passed` (`expected 2 to be 1`); restored → `3 passed`.
+
+<!-- exercise-nav -->
+
+---
+
+[« 06d Search stream marbles (bonus)](06d-search-stream-marbles.md) · [Index](README.md) · [07a Run the schematic »](07a-run-the-schematic.md)

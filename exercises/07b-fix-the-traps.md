@@ -1,3 +1,6 @@
+<!-- exercise-nav-top -->
+[« 07a Run the schematic](07a-run-the-schematic.md) · [Index](README.md) · [07c Jest to Vitest (bonus) »](07c-jest-to-vitest.md)
+
 # Exercise: Fix the traps
 
 A migration is finished when the suite is green and its tests mean what they meant before. Let's repair the migrated `libs/legacy` suite, so that every test can fail again.
@@ -180,3 +183,9 @@ Write the one-line `grep` that a CI job could run to fail when a spec in `libs/`
 </details>
 
 Checkpoint: `grep -rnE 'done\)|fakeAsync|pending\(' libs --include='*.spec.ts'` → prints nothing.
+
+<!-- exercise-nav -->
+
+---
+
+[« 07a Run the schematic](07a-run-the-schematic.md) · [Index](README.md) · [07c Jest to Vitest (bonus) »](07c-jest-to-vitest.md)
