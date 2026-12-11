@@ -62,5 +62,5 @@ Every command runs from the repository root.
 | 11b | [Auth state per role](11b-auth-state-per-role.md) | Authentication | log in once and reuse the state per role |
 | 11c | [Debug a broken suite](11c-debug-broken-suite.md) | Debugging Playwright Tests | find a wrong locator and wrong data with the trace viewer |
 | 12a | [Flake hunt](12a-flake-hunt.md) | Flaky Tests and CI | reproduce a flaky test, expose it with `--repeat-each` and fix it |
-| 12b | [Run it like CI](12b-run-like-ci.md) | Flaky Tests and CI | run the suite with CI settings, split it into shards and merge the reports |
+| 12b | [Run it in CI](12b-run-like-ci.md) | Flaky Tests and CI | add the test steps to a GitHub Actions workflow, and read a red pull request run with its report |
 | 12c | [Capstone: return an item](12c-capstone-return-item.md) | Capstone and Wrap-Up | write two specs for returning an item, with page objects and mocking |

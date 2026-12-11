@@ -127,7 +127,7 @@ Checkpoint: `npx nx test data-access --filter=ItemsApi` → `2 passed`.
 
 ## 3. Forget a request on purpose
 
-What happens when a test never matches its request? Write down which of the two tests you expect to fail, and why. Then, in the first test, delete the whole line with `http.expectOne(…).flush(…)`, together with the assertion after it, and run the two tests. Then restore the test.
+What happens when a test never matches its request? Try it: in the first test, delete the whole line with `http.expectOne(…).flush(…)`, together with the assertion after it, and run the two tests. Read both failures, then restore the test.
 
 Checkpoint: `npx nx test data-access --filter=ItemsApi` → the first test fails with `Expected no open requests, found 1: GET /api/items/7` and the second fails with `Cannot configure the test module when the test module has already been instantiated`; after the restore `2 passed`.
 

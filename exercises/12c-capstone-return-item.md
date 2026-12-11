@@ -1,5 +1,5 @@
 <!-- exercise-nav-top -->
-[« 12b Run it like CI](12b-run-like-ci.md) · [Index](README.md)
+[« 12b Run it in CI](12b-run-like-ci.md) · [Index](README.md)
 
 # Exercise: Capstone: return an item
 
@@ -224,7 +224,7 @@ Review: which rubric row did you fail first, and what fixed it?
 
 1. **Three more specs** in `return-item.spec.ts`. _Undo_: click `rentalsPage.undoButton()`, the row is visible again. _Cancel_: open the dialog, click the _Cancel_ button, the row is still listed and the `alertdialog` is hidden. _An overdue item can be returned_: the row for "Mirrorless body" says "Overdue by", then return it and it is gone.
 2. **Run with a shuffled order.** The whole suite should stay green in a random order.
-3. **Push and get a CI run.** The workflow `.github/workflows/ci.yml` runs the end-to-end tests in two shards with CI defaults: one worker and two retries per shard. Because of `failOnFlakyTests`, a retry that was needed turns the job red.
+3. **Push and get a CI run.** Push your branch and open a pull request, as in exercise 12b. The workflow runs the end-to-end tests with CI defaults: one worker and two retries. Because of `failOnFlakyTests`, a retry that was needed turns the job red.
 
 <details>
   <summary>Solution: the three extra specs</summary>
@@ -271,4 +271,4 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 
 ---
 
-[« 12b Run it like CI](12b-run-like-ci.md) · [Index](README.md)
+[« 12b Run it in CI](12b-run-like-ci.md) · [Index](README.md)

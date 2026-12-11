@@ -75,7 +75,7 @@ export class CatalogPage {
 }
 ```
 
-Write the four methods with these names. Exercise 11a calls the first two.
+Write the four methods with these names.
 
 | Method | What it does |
 | --- | --- |
@@ -216,16 +216,7 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 
 Look at where the failure pointed. The object turns a wrong locator into one line to fix, in one place.
 
-Review: what did the fixture remove from the spec? What would you not hide in a page object?
-
-<details>
-  <summary>Answer: what moves and what stays</summary>
-
 The fixture removed the sign-in steps, the same five lines that every spec would otherwise repeat. The page object removed the locators for the search box and the list. Assertions stay in the spec, so the failure points at the line that states the expectation. Waits that matter to the story (the URL, the toast) also stay visible in the spec.
-
-Self-score: 1 point for each of "sign-in steps", "locators" and "assertions stay in the spec".
-
-</details>
 
 ## 6. BONUS: a seeded rental and the class-field trap
 

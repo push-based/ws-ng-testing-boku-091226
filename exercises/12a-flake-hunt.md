@@ -1,5 +1,5 @@
 <!-- exercise-nav-top -->
-[« 11c Debug a broken suite](11c-debug-broken-suite.md) · [Index](README.md) · [12b Run it like CI »](12b-run-like-ci.md)
+[« 11c Debug a broken suite](11c-debug-broken-suite.md) · [Index](README.md) · [12b Run it in CI »](12b-run-like-ci.md)
 
 # Exercise: Flake hunt
 
@@ -185,4 +185,4 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 
 ---
 
-[« 11c Debug a broken suite](11c-debug-broken-suite.md) · [Index](README.md) · [12b Run it like CI »](12b-run-like-ci.md)
+[« 11c Debug a broken suite](11c-debug-broken-suite.md) · [Index](README.md) · [12b Run it in CI »](12b-run-like-ci.md)

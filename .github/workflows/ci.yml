@@ -52,12 +52,10 @@ jobs:
       # TODO (exercise 12b): run lint, typecheck, test and build for the affected projects
       # TODO (exercise 12b): run the end-to-end tests for the affected projects, in Chromium only
 
-      # Keeps the Playwright report and the traces when a step above failed.
+      # Keeps the Playwright report, with its traces, when a step above failed.
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
-          path: |
-            dist/.playwright/apps/gearbox-e2e/playwright-report
-            dist/.playwright/apps/gearbox-e2e/test-output
+          path: dist/.playwright/apps/gearbox-e2e/playwright-report
           if-no-files-found: ignore

@@ -140,8 +140,6 @@ Change the state file in the spec from `member.json` to `admin.json` and run it.
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium member-delete` with the break → `1 failed`, `2 passed`, with `Locator:  getByRole('button', { name: 'Delete item' })`, `Expected: hidden` and `Received: visible`; restored → `3 passed`.
 
-Review: where else in this repo would you replace a UI login with saved state? Which one test should keep logging in through the real login page?
-
 <!-- exercise-nav -->
 
 ---

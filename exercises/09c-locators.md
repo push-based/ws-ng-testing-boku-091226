@@ -12,44 +12,34 @@ Locators that survive a redesign: role, label and text instead of CSS.
 > [!TIP]
 > The locator ladder, from the top: `getByRole` with a name, then `getByLabel` for form controls, then `getByText`, then `getByTestId`. CSS comes last. Start at the top and only step down when the element has nothing user-facing to find it by.
 
-## 1. Find the user-facing handle for each CSS hook
+## 1. Break it first: rename the CSS
 
-Open `apps/gearbox-e2e/src/catalog-legacy.spec.ts`. It reaches the page through six CSS hooks: `.login-form input[type="text"]`, `.login-form input[type="password"]`, `button.btn-primary`, `.search-box input`, `.catalog-list > li` and `.item-name a`. Before you type anything, write down for each one what a user would call it.
+The patch `trainer/rename-css.patch` renames five CSS classes in the app (`login-form`, `btn-primary`, `catalog-list`, `search-box`, `item-name`) and touches no spec. A redesign does exactly this. Apply it and run the spec:
 
-<details>
-  <summary>Answer: a user-facing handle for each CSS hook</summary>
+```bash
+git apply trainer/rename-css.patch
+npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium catalog-legacy --timeout=5000
+```
 
-| CSS hook                             | What the user sees             | Locator                                          |
-| ------------------------------------ | ------------------------------ | ------------------------------------------------ |
-| `.login-form input[type="text"]`     | a field labelled "Username"    | `getByLabel('Username')`                         |
-| `.login-form input[type="password"]` | a field labelled "Password"    | `getByLabel('Password')`                         |
-| `button.btn-primary`                 | a button named "Log in"        | `getByRole('button', { name: 'Log in' })`        |
-| `.search-box input`                  | a field labelled "Search gear" | `getByLabel('Search gear')`                      |
-| `.catalog-list > li`                 | list items                     | `getByRole('listitem')`                          |
-| `.item-name a`                       | a link named after the item    | `getByRole('link', { name: '35mm prime lens' })` |
+Checkpoint: the second command → `3 failed`, each one `waiting for locator('.login-form input[type="text"]')`.
 
-Self-score: 1 point per row you got without looking. 5 or more of 6 means you can read a page like Playwright does. If `.catalog-list > li` was hard, ask what that says about the page: the list has no name, so `listitem` is all we have.
+For a user nothing changed: the login page looks and works as before. For every failed test Playwright saves the page as it saw it. Open `dist/.playwright/apps/gearbox-e2e/test-output/catalog-legacy-catalog-legacy-selectors-lists-the-gear-chromium/error-context.md` and read the "Page snapshot" section. Every element is listed with its role and its name. These are the handles a user has, and no class name is among them.
 
-</details>
-
-Checkpoint: six rows on your paper, each with what the user sees and a locator, and at least 5 of 6 match the answer below.
+Checkpoint: `grep -E "textbox|button" dist/.playwright/apps/gearbox-e2e/test-output/catalog-legacy-catalog-legacy-selectors-lists-the-gear-chromium/error-context.md` → three lines: `textbox "Username"`, `textbox "Password"` and `button "Log in"`.
 
 ## 2. Rewrite the login
 
-Replace the three login lines in `beforeEach` with label and role locators. Replace `page.waitForSelector('.catalog-list')` with a retrying assertion that the "Catalog" heading is visible.
+Open `apps/gearbox-e2e/src/catalog-legacy.spec.ts`. Replace the three login lines in `beforeEach` with the handles from the snapshot. A text box takes its name from its label, so `getByLabel('Username')` finds it. Replace `page.waitForSelector('.catalog-list')` with a retrying assertion that the "Catalog" heading is visible.
 
-For the button, try text first: `page.getByText('Log in').click()`. Run the file and read the error. The slides showed you this one. Now predict the next one: does `page.getByText('Log in', { exact: true })` fix it? Write your guess down, run it, then fix the line with a role and a name.
+For the button, try text first: `page.getByText('Log in').click()`. Run the file and read the error.
 
-Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium catalog-legacy` with `getByText('Log in')` → `strict mode violation: getByText('Log in') resolved to 2 elements`, listing `<a href="/login" ...>` and `<button type="submit" ...>`.
+Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium catalog-legacy --timeout=5000` with `getByText('Log in')` → `strict mode violation: getByText('Log in') resolved to 2 elements`, listing `<a href="/login" ...>` and `<button type="submit" ...>`.
 
-Checkpoint: the same command with `getByText('Log in', { exact: true })` → the run fails again. Compare the output with your guess, then open the answer.
+Now try `page.getByText('Log in', { exact: true })` and run it again.
 
-<details>
-  <summary>Answer: why exact text does not help</summary>
+Checkpoint: the same command with `getByText('Log in', { exact: true })` → the same violation: `resolved to 2 elements`.
 
-The error stays: `strict mode violation: getByText('Log in', { exact: true }) resolved to 2 elements`. The link in the page header and the button in the form both have exactly the text "Log in". `exact: true` only stops substring matches, so both elements still match. Playwright refuses to guess which one you mean: that is strict mode, and it kept you from clicking the header link. The role tells the two apart, so `getByRole('button', { name: 'Log in' })` finds only the button.
-
-</details>
+The link in the page header and the button in the form both have exactly the text "Log in". `exact: true` only stops substring matches, so both still match. Playwright refuses to guess which one you mean: that is strict mode, and it kept you from clicking the header link. Each line of the error ends with `aka getByRole(...)`, Playwright's own suggestion for that element. Use the one for the button.
 
 <details>
   <summary>Skeleton: the beforeEach block</summary>
@@ -83,15 +73,35 @@ test.beforeEach(async ({ page }) => {
 
 </details>
 
+Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium catalog-legacy --timeout=5000` → still `3 failed`, but the login works now: the failures moved to `waiting for locator('.search-box input')`, `waiting for locator('.catalog-list > li:nth-child(2) a')` and `Expected: > 30`, `Received: 0`.
+
 ## 3. Rewrite the three tests
 
-Rewrite each test with the handles from step 1, and turn `expect(await ….count())` into a retrying assertion. Three tests, three jobs:
+The tests now fail on the catalog page, so the snapshot shows the catalog. Open `dist/.playwright/apps/gearbox-e2e/test-output/catalog-legacy-catalog-legacy-selectors-opens-an-item-chromium/error-context.md` and find the search field, the list items and the item links in it.
+
+Rewrite each test with these handles, and turn `expect(await ….count())` into a retrying assertion. Three tests, three jobs:
 
 - `lists the gear`: 40 list items, and the first one contains "Mirrorless body".
 - `search narrows the list`: after searching for "tent", one list item that contains "Two-person tent".
 - `opens an item`: click the link named "35mm prime lens" and check the level 1 heading says the same.
 
 The comment above `test.describe` says the selectors are tied to CSS. Once you are done that is no longer true: delete it, and rename the block from `catalog (legacy selectors)` to `catalog`.
+
+<details>
+  <summary>Hint: a user-facing handle for each CSS hook</summary>
+
+| CSS hook                             | What the user sees             | Locator                                          |
+| ------------------------------------ | ------------------------------ | ------------------------------------------------ |
+| `.login-form input[type="text"]`     | a field labelled "Username"    | `getByLabel('Username')`                         |
+| `.login-form input[type="password"]` | a field labelled "Password"    | `getByLabel('Password')`                         |
+| `button.btn-primary`                 | a button named "Log in"        | `getByRole('button', { name: 'Log in' })`        |
+| `.search-box input`                  | a field labelled "Search gear" | `getByLabel('Search gear')`                      |
+| `.catalog-list > li`                 | list items                     | `getByRole('listitem')`                          |
+| `.item-name a`                       | a link named after the item    | `getByRole('link', { name: '35mm prime lens' })` |
+
+The list has no name, so `listitem` is all we have for it.
+
+</details>
 
 <details>
   <summary>Solution: the three tests</summary>
@@ -121,36 +131,20 @@ test('opens an item', async ({ page }) => {
 
 Checkpoint: `grep -cE "locator\('|page\.(click|fill)\(" apps/gearbox-e2e/src/catalog-legacy.spec.ts` → `0`.
 
-Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium` → `4 passed`.
+Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium` → `4 passed`, with the renamed classes still in the app.
 
-## 4. Break it: rename the CSS
+## 4. Undo the rename
 
-Now the test of the test. The patch `trainer/rename-css.patch` renames five CSS classes in the app (`login-form`, `btn-primary`, `catalog-list`, `search-box`, `item-name`) and touches no spec. Commit your spec first, so that `git show HEAD~1:…` further down can still find the old version, then apply the patch:
-
-```bash
-git add apps/gearbox-e2e/src/catalog-legacy.spec.ts && git commit -m "Rewrite the legacy catalog spec"
-git apply trainer/rename-css.patch
-```
-
-Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium` with the rename → `4 passed`.
-
-Your spec never mentioned a class, so the rename cannot reach it. To see what it saved you from, restore the old spec next to the new one and run it:
+The spec is green on the redesigned app. Put the old class names back and run it again:
 
 ```bash
-git show HEAD~1:apps/gearbox-e2e/src/catalog-legacy.spec.ts > apps/gearbox-e2e/src/catalog-before.spec.ts
-npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium catalog-before --timeout=5000
+git apply -R trainer/rename-css.patch
+npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium
 ```
 
-> [!NOTE]
-> `HEAD~1` is the commit before your rewrite. If you did not commit, use `git show HEAD:apps/gearbox-e2e/src/catalog-legacy.spec.ts` instead.
+Checkpoint: the second command → `4 passed`.
 
-Checkpoint: the second command → `3 failed`, each one `waiting for locator('.login-form input[type="text"]')`.
-
-Delete `apps/gearbox-e2e/src/catalog-before.spec.ts`, undo the rename with `git apply -R trainer/rename-css.patch`, and run the suite again.
-
-Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium` restored → `4 passed`.
-
-Review: which locator was hardest to write without CSS, and what does that say about the page? What did the strict-mode error protect you from?
+The same spec passes with both sets of class names, because it never mentions one. The CSS version broke on a change no user could see.
 
 <!-- exercise-nav -->
 

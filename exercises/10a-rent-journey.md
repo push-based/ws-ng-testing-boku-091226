@@ -114,32 +114,37 @@ Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium 
 
 `npm run e2e:slow` starts the API with `GEARBOX_DELAY_MS=400`, so every response takes 400 ms longer, and it skips the Nx cache. Arguments after `--` go to Playwright.
 
-Before you run it, write down which assertion you expect to time out first if one does.
-
 ```bash
 npm run e2e:slow -- --repeat-each=10 rent
 ```
 
-If one repeat is red, read which assertion timed out first. That line waits for something your test did not wait for.
-
 Checkpoint: `npm run e2e:slow -- --repeat-each=10 rent` → `10 passed` (about 10 seconds on a laptop).
+
+If a repeat is red, read which assertion timed out first. That line waits for something your test did not wait for.
+
+Now see what the retrying assertions do for you. Replace the last line of the test, `await expect(row).toContainText('Due in 2 days');`, with a one-shot read, and run both commands:
+
+```ts
+// apps/gearbox-e2e/src/rent.spec.ts
+expect(await row.isVisible()).toBe(true);
+```
+
+```bash
+npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium rent
+npm run e2e:slow -- --repeat-each=10 rent
+```
+
+Checkpoint: the second command → `10 failed`, each with `Expected: true` and `Received: false`.
+
+On the normal API the first command passes on most machines, so the test looks fine on your laptop. `isVisible()` reads the page at that instant, and on the slow API the list of rentals has not arrived yet. `await expect(row)…` retries for up to 5 seconds instead. Put the retrying assertion back.
+
+Checkpoint: `npm run e2e:slow -- --repeat-each=10 rent` with the retrying assertion restored → `10 passed`.
 
 ## 5. Break it
 
-Break the rent dialog so _Rent_ does nothing. In `libs/ui/src/lib/rent-dialog.ts`, replace the `this.rent.emit({ ... })` line in `submit` with `void 0;`. Run the spec on the normal API. Then restore the file with `git checkout libs/ui/src/lib/rent-dialog.ts` and run it again.
+Break the rent dialog so _Rent_ does nothing. In `libs/ui/src/lib/rent-dialog.ts`, replace the `this.rent.emit({ ... })` line in `submit` with `void 0;`. Run the spec on the normal API. Then put the line back by hand (undo in your editor) and run it again. Do not restore the file with `git checkout`: that would also discard your changes from exercise 04b.
 
 Checkpoint: `npx nx e2e gearbox-e2e --output-style=stream -- --project=chromium rent` with the break → `1 failed`, with `Expected pattern: /\/rentals/` and `Received string:  "http://localhost:4200/items/33"`; restored → `1 passed`.
-
-Review: which line of your test would have failed first on a slower CI machine, and why does it not fail now?
-
-<details>
-  <summary>Answer: the first line to fail on a slow machine</summary>
-
-Any assertion that is a one-shot read would fail first: for example `expect(await page.getByText(...).isVisible()).toBe(true)` right after the click. It reads the page at that instant, and the toast or the row may not be there yet. Every assertion in this spec waits up to 5 seconds, so the spec waits for the page instead of guessing.
-
-Self-score: 1 point for naming a one-shot read, 1 point for saying that the wait lives in the assertion.
-
-</details>
 
 <!-- exercise-nav -->
 

@@ -9,7 +9,7 @@ Code that calls `inject()` can be tested without a component: replace the depend
 
 Code that uses dependency injection needs no component to be tested. The injector alone is enough, and you'll know how to use it.
 
-## 1. Read the guard
+## 1. Call the guard
 
 Open `libs/data-access/src/lib/guards.ts`. `adminGuard` injects two things, `Session` and `Router`, and has three outcomes:
 
@@ -19,49 +19,7 @@ Open `libs/data-access/src/lib/guards.ts`. `adminGuard` injects two things, `Ses
 | a signed-in member | a redirect to `/catalog` |
 | a visitor | a redirect to `/login` with the return URL |
 
-The real `Session` calls `HttpClient` and reads `localStorage`. The guard only asks it two questions, through the computed signals `isAdmin()` and `isLoggedIn()`. A stub with these two answers is all the test needs.
-
-Checkpoint: you can name the two signals of `Session` that `adminGuard` reads.
-
-## 2. An admin passes
-
-The guard has no spec yet. Create the new file `libs/data-access/src/lib/guards.spec.ts`. The guard ignores its first argument and reads `state.url`, so two small objects are enough. Paste this start. The comments mark the parts you write:
-
-```ts
-// libs/data-access/src/lib/guards.spec.ts
-import { TestBed } from '@angular/core/testing';
-import {
-  provideRouter,
-  type ActivatedRouteSnapshot,
-  type RouterStateSnapshot,
-} from '@angular/router';
-import { adminGuard } from './guards';
-import { Session } from './session';
-
-describe('adminGuard', () => {
-  const route = {} as ActivatedRouteSnapshot;
-  const state = { url: '/admin/items/7' } as RouterStateSnapshot;
-
-  function runGuard(session: { isAdmin: boolean; isLoggedIn: boolean }) {
-    TestBed.configureTestingModule({
-      providers: [
-        provideRouter([]),
-        /* replace Session with an object that answers isAdmin() and isLoggedIn() */
-      ],
-    });
-    return /* run adminGuard(route, state) inside an injection context */;
-  }
-
-  it('lets an admin through', () => {
-    /* ... */
-  });
-});
-```
-
-Complete `runGuard`: provide `Session` with `useValue` and an object whose `isAdmin()` and `isLoggedIn()` return the two given answers, and run `adminGuard(route, state)` inside `TestBed.runInInjectionContext`. Then write the test: `runGuard({ isAdmin: true, isLoggedIn: true })` returns `true`.
-
-<details>
-  <summary>Solution: the runGuard helper and the admin test</summary>
+The guard has no spec yet. Create the new file `libs/data-access/src/lib/guards.spec.ts` and paste this start. It calls the guard like a plain function:
 
 ```ts
 // libs/data-access/src/lib/guards.spec.ts
@@ -77,23 +35,22 @@ import { adminGuard } from './guards';
 import { Session } from './session';
 
 describe('adminGuard', () => {
+  // The guard ignores its first argument and reads state.url, so two small objects are enough.
   const route = {} as ActivatedRouteSnapshot;
   const state = { url: '/admin/items/7' } as RouterStateSnapshot;
 
   function runGuard(session: { isAdmin: boolean; isLoggedIn: boolean }) {
     TestBed.configureTestingModule({
-      providers: [
-        provideRouter([]),
-        {
-          provide: Session,
-          useValue: {
-            isAdmin: () => session.isAdmin,
-            isLoggedIn: () => session.isLoggedIn,
-          },
-        },
-      ],
+      providers: [provideRouter([])],
     });
-    return TestBed.runInInjectionContext(() => adminGuard(route, state));
+    return adminGuard(route, state);
+  }
+
+  // Turns the redirect a guard returns into a URL string we can compare.
+  function redirectUrl(result: unknown): string {
+    expect(result).toBeInstanceOf(RedirectCommand);
+    const { redirectTo } = result as RedirectCommand;
+    return TestBed.inject(Router).serializeUrl(redirectTo);
   }
 
   it('lets an admin through', () => {
@@ -102,7 +59,40 @@ describe('adminGuard', () => {
 });
 ```
 
-`RedirectCommand` and `Router` are imported for step 3.
+Run it and read the error.
+
+Checkpoint: `npx nx test data-access --filter=adminGuard` → `1 failed`, with `NG0203` and `function must be called from an injection context`.
+
+The guard calls `inject()`, and `inject()` only works while Angular is creating something from an injector. A plain function call has no injector behind it.
+
+## 2. An admin passes
+
+Fix `runGuard` in two places:
+
+1. Give the call an injector: `return TestBed.runInInjectionContext(() => adminGuard(route, state));`.
+2. Replace `Session`. The real one calls `HttpClient` and reads `localStorage`, and the guard only asks it two questions: `isAdmin()` and `isLoggedIn()`. Add a provider for `Session` with `useValue` and an object whose `isAdmin()` and `isLoggedIn()` return the two answers from the `session` parameter.
+
+<details>
+  <summary>Solution: runGuard</summary>
+
+```ts
+// libs/data-access/src/lib/guards.spec.ts
+function runGuard(session: { isAdmin: boolean; isLoggedIn: boolean }) {
+  TestBed.configureTestingModule({
+    providers: [
+      provideRouter([]),
+      {
+        provide: Session,
+        useValue: {
+          isAdmin: () => session.isAdmin,
+          isLoggedIn: () => session.isLoggedIn,
+        },
+      },
+    ],
+  });
+  return TestBed.runInInjectionContext(() => adminGuard(route, state));
+}
+```
 
 </details>
 
@@ -110,25 +100,17 @@ Checkpoint: `npx nx test data-access --filter=adminGuard` → `1 passed`.
 
 ## 3. A member is redirected
 
-The guard on the slides returns a `UrlTree`. This guard wraps its `UrlTree` in a `RedirectCommand`, the newer return type for a redirect. Its `redirectTo` is the `UrlTree`; `Router.serializeUrl` turns it into a string we can compare.
+The guard on the slides returns a `UrlTree`. This guard wraps its `UrlTree` in a `RedirectCommand`, the newer return type for a redirect. The `redirectUrl` helper in the start file turns it into a URL string.
 
-Write the test for a signed-in member: `runGuard({ isAdmin: false, isLoggedIn: true })` must return a `RedirectCommand` whose URL is `/catalog`. Import `RedirectCommand` and `Router` from `@angular/router`.
+Write the test for a signed-in member: `redirectUrl(runGuard({ isAdmin: false, isLoggedIn: true }))` must be `/catalog`.
 
 <details>
-  <summary>Solution: the redirectUrl helper and the member test</summary>
+  <summary>Solution: the member test</summary>
 
 ```ts
 // libs/data-access/src/lib/guards.spec.ts
-function redirectUrl(result: unknown): string {
-  expect(result).toBeInstanceOf(RedirectCommand);
-  const { redirectTo } = result as RedirectCommand;
-  return TestBed.inject(Router).serializeUrl(redirectTo);
-}
-
 it('sends a signed-in member to the catalog', () => {
-  const result = runGuard({ isAdmin: false, isLoggedIn: true });
-
-  expect(redirectUrl(result)).toBe('/catalog');
+  expect(redirectUrl(runGuard({ isAdmin: false, isLoggedIn: true }))).toBe('/catalog');
 });
 ```
 
