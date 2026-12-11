@@ -49,8 +49,8 @@ jobs:
       - if: steps.browsers.outputs.cache-hit == 'true'
         run: npx playwright install-deps chromium
 
-      # TODO (exercise 12b): run lint, typecheck, test and build for the affected projects
-      # TODO (exercise 12b): run the end-to-end tests for the affected projects, in Chromium only
+      - run: npx nx affected -t lint typecheck test build
+      - run: npx nx affected -t e2e --output-style=stream -- --project=chromium
 
       # Keeps the Playwright report, with its traces, when a step above failed.
       - uses: actions/upload-artifact@v7
